@@ -1,0 +1,88 @@
+/* Marketplace image styles: separate file to preserve dashboard.css. */
+.marketplace-placeholder:has(.marketplace-product-image) { padding: 0; overflow: hidden; }
+.marketplace-product-image { width: 100%; height: 100%; display: block; object-fit: cover; }
+.product-details-card .product-details-placeholder:has(.marketplace-product-image) { position: relative; }
+.product-details-placeholder .marketplace-product-image { position: absolute; inset: 0; }
+.product-image-preview { display: block; width: 150px; max-width: 100%; height: 120px; object-fit: contain; background: #eff6ff; border-radius: 8px; margin: 8px 0; }
+.product-image-note { display: block; color: #64748b; font-size: 12px; margin: 6px 0; }
+/* =========================================
+   MARKETPLACE BUTTON ALIGNMENT
+========================================= */
+
+.marketplace-controls {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.marketplace-controls .filter-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    gap: 8px;
+}
+
+.marketplace-controls .marketplace-toolbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    width: auto;
+    margin: 0;
+    gap: 12px;
+}
+
+.marketplace-controls .marketplace-toolbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 0 16px;
+    margin: 0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Smaller screens */
+
+@media (max-width: 1000px) {
+
+    .marketplace-controls {
+        flex-wrap: wrap;
+    }
+
+    .marketplace-controls .marketplace-toolbar {
+        margin-left: auto;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .marketplace-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .marketplace-controls .marketplace-toolbar {
+        margin-left: 0;
+    }
+
+    .marketplace-controls .marketplace-toolbar a {
+        flex: 1;
+    }
+
+}

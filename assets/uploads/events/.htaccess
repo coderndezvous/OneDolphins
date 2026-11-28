@@ -1,0 +1,5 @@
+Options -Indexes -ExecCGI
+Require all denied
+<FilesMatch "^[a-f0-9]{32}\.(png|jpg)$">
+    Require all granted
+</FilesMatch>

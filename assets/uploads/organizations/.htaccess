@@ -1,0 +1,9 @@
+# Only serve generated image files from this directory.
+Options -Indexes -ExecCGI
+
+<FilesMatch "^(?![a-f0-9]{32}\.(png|jpg)$).+">
+    Require all denied
+</FilesMatch>
+
+AddType image/png .png
+AddType image/jpeg .jpg

@@ -1,0 +1,66 @@
+/* Manage Organizations only. Loaded after the existing premium stylesheets. */
+.dashboard-page .org-admin { --org-ink: #102642; --org-muted: #5b6c82; --org-line: #dce4ee; --org-blue: #2457b5; }
+.dashboard-page .org-admin .org-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.org-admin .org-hero-copy { min-width: 0; }
+.org-admin .org-eyebrow { display: block; color: #e8d4a7; font-size: 10px; letter-spacing: .13em; font-weight: 700; margin-bottom: 10px; }
+.dashboard-page .org-admin .org-hero p { max-width: 590px; margin: 0; }
+.dashboard-page .org-admin .org-setup-link { flex: 0 0 auto; gap: 9px; min-height: 44px; background: #fff; color: var(--org-ink); border: 1px solid #dbe5f2; font-size: 12px; text-align: left; }
+.dashboard-page .org-admin .org-setup-link:hover { background: #eaf1fd; color: #183f8a; }
+.org-admin .org-setup-link svg { width: 17px; height: 17px; flex: 0 0 17px; }
+.org-admin .org-setup-link svg:last-child { width: 14px; height: 14px; flex-basis: 14px; }
+.org-admin .org-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-bottom: 22px; }
+.org-admin .org-metric { background: #fff; border: 1px solid var(--org-line); border-radius: 13px; padding: 17px 19px; box-shadow: 0 3px 13px #10264208; position: relative; min-width: 0; }
+.org-admin .org-metric::before { content: ''; display: block; width: 27px; height: 3px; border-radius: 4px; background: #b39a63; margin-bottom: 11px; }
+.org-admin .org-metric-active::before { background: #31866a; }
+.org-admin .org-metric-archived::before { background: #8a9aae; }
+.org-admin .org-metric span, .org-admin .org-metric small { display: block; color: var(--org-muted); font-size: 12px; line-height: 1.45; }
+.org-admin .org-metric span { font-weight: 650; }
+.org-admin .org-metric strong { display: block; color: var(--org-ink); font-size: 30px; line-height: 1.15; margin: 7px 0 3px; font-variant-numeric: tabular-nums; }
+.org-admin .org-section-head { align-items: center; gap: 14px; }
+.org-admin .org-kicker { display: block; color: #806b42 !important; font-size: 10px !important; font-weight: 700; letter-spacing: .12em; margin-bottom: 5px; }
+.org-admin .org-section-head p { color: var(--org-muted); font-size: 13px; line-height: 1.5; margin-top: 5px; }
+.org-admin .org-required { font-size: 12px; white-space: nowrap; }
+.org-admin .org-editor { scroll-margin-top: 18px; }
+.org-admin .org-editor-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .43fr); gap: 22px; align-items: start; }
+.org-admin .org-fields { min-width: 0; display: flex; flex-direction: column; gap: 17px; }
+.org-admin .org-fields .form-group { min-width: 0; }
+.org-admin .org-fields textarea { min-height: 108px; font-family: inherit; }
+.org-admin .org-logo-panel { background: #f7f9fc; border: 1px dashed #c3d0e1; padding: 20px 16px; border-radius: 12px; min-width: 0; text-align: center; }
+.org-admin .org-logo-panel label { text-align: left; margin-bottom: 16px; }
+.org-admin .org-logo-preview { display: grid; place-items: center; width: 100px; height: 100px; margin: 0 auto 16px; border: 1px solid #d7e1ee; background: #fff; color: #6582a9; border-radius: 16px; overflow: hidden; }
+.org-admin .org-logo-preview img { width: 100%; height: 100%; object-fit: contain; padding: 7px; }
+.org-admin .org-logo-preview svg { width: 40px; height: 40px; }
+.org-admin .org-logo-panel strong { display: block; font-size: 13px; color: var(--org-ink); margin-bottom: 12px; line-height: 1.5; }
+.dashboard-page .org-admin .org-logo-panel input[type=file] { width: 100%; min-width: 0; font-size: 12px; padding: 7px; text-align: left; }
+.org-admin .org-logo-panel small { line-height: 1.55; margin-top: 9px; }
+.org-admin .admin-form-actions { border-top: 1px solid var(--org-line); padding-top: 17px; margin-top: 2px; }
+.dashboard-page .org-admin .admin-primary-btn, .dashboard-page .org-admin .admin-secondary-btn { min-height: 40px; white-space: nowrap; }
+.org-admin .org-record-count { padding: 6px 11px; border: 1px solid var(--org-line); border-radius: 20px; background: #f6f8fb; white-space: nowrap; font-weight: 600; font-size: 12px; }
+.org-admin .org-directory .admin-table { min-width: 660px; }
+.dashboard-page .org-admin .org-directory .admin-table td { vertical-align: middle; }
+.org-admin .org-name-cell { display: flex; align-items: center; gap: 11px; min-width: 160px; }
+.org-admin .org-name-cell strong { color: var(--org-ink); font-size: 13px; overflow-wrap: anywhere; }
+.org-admin .org-table-logo { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 10px; border: 1px solid #dce6f2; background: #edf3fb; display: grid; place-items: center; color: #5273a1; overflow: hidden; }
+.org-admin .org-table-logo img { width: 100%; height: 100%; object-fit: contain; background: white; padding: 3px; }
+.org-admin .org-table-logo svg { width: 20px; height: 20px; }
+.org-admin .org-status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; font-size: 12px; font-weight: 650; border-radius: 20px; white-space: nowrap; }
+.org-admin .org-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.org-admin .org-status.is-active { color: #21664b; background: #e8f5ed; }
+.org-admin .org-status.is-archived { color: #5d6a7c; background: #edf1f6; }
+.org-admin .org-directory .admin-actions { flex-wrap: nowrap; }
+.dashboard-page .org-admin .org-directory .admin-actions .admin-secondary-btn { min-height: 34px; padding: 7px 12px; font-size: 12px; }
+.dashboard-page .org-admin .org-archive-btn { color: #9a3b3b; border-color: #e6caca; }
+.dashboard-page .org-admin .org-archive-btn:hover { background: #fff0f0; border-color: #dba5a5; }
+.dashboard-page .org-admin .org-restore-btn { color: #21664b; border-color: #c1ddcf; }
+.dashboard-page .org-admin .org-restore-btn:hover { background: #e8f5ed; border-color: #a1cbb7; }
+.org-admin .org-empty { padding: 30px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.org-admin .org-empty-icon { background: #edf3fb; color: #5273a1; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 14px; }
+.org-admin .org-empty-icon svg { width: 25px; height: 25px; }
+.org-admin .org-empty strong { color: var(--org-ink); font-size: 16px; }
+.org-admin .org-empty p { color: var(--org-muted); font-size: 13px; }
+.org-admin .org-empty a { margin-top: 4px; }
+/* Let the empty state fit narrow screens while populated rows can scroll. */
+.org-admin .org-directory .admin-table:has(.org-empty) { min-width: 0; }
+@media (max-width: 1200px) { .dashboard-page .org-admin .org-hero { flex-wrap: wrap; gap: 16px; } }
+@media (max-width: 1050px) { .org-admin .org-editor-grid { grid-template-columns: minmax(0,1fr); } .org-admin .org-logo-panel { max-width: none; } }
+@media (max-width: 650px) { .org-admin .org-metrics { grid-template-columns: minmax(0,1fr); gap: 9px; } .org-admin .org-metric { padding: 13px 16px; } .org-admin .org-metric strong { font-size: 25px; } .dashboard-page .org-admin .org-setup-link { max-width: 100%; white-space: normal; } .org-admin .org-directory .admin-table:has(.org-empty) th { display: none; } .org-admin .org-fields .form-row { grid-template-columns: minmax(0,1fr); gap: 17px; } .org-admin .admin-form-actions > * { width: 100%; } }

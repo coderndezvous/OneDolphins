@@ -1,0 +1,17 @@
+# Prevent directory browsing
+Options -Indexes
+
+# Protect database backups and sensitive files
+<FilesMatch "(?i)\.(sql|bak|backup|env|ini|log|dump)$">
+    Require all denied
+</FilesMatch>
+
+# Protect Composer configuration files
+<FilesMatch "^composer\.(json|lock)$">
+    Require all denied
+</FilesMatch>
+
+# Protect hidden files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

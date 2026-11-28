@@ -1,0 +1,34 @@
+<?php
+require_once __DIR__.'/auth.php';requireAdminRole(['super_admin']);
+require_once __DIR__.'/../includes/organization_tools.php';
+$error='';$notice=$_SESSION['org_setup_notice']??'';unset($_SESSION['org_setup_notice']);
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ orgCheckCsrf();$oid=orgId($_POST['organization_id']??null);$email=orgPost('email');$action=orgPost('action');
+ try{
+  if(!$oid||!in_array($action,['assign','remove','program'],true))throw new DomainException('Invalid action.');
+  $pdo->beginTransaction();
+  if(!orgQuery($pdo,'SELECT id FROM organizations WHERE id=? AND archived_at IS NULL FOR UPDATE',[$oid])->fetchColumn())throw new DomainException('Choose an active organization.');
+  if($action==='program'){
+   $program=orgPost('program');if($program===''||mb_strlen($program)>150)throw new DomainException('Enter a valid program name.');
+   orgQuery($pdo,'INSERT INTO organization_programs (organization_id,program) VALUES (?,?) ON DUPLICATE KEY UPDATE program=VALUES(program)',[$oid,$program]);orgAudit($pdo,$oid,(int)$admin['id'],'org.program_mapping','organization',$oid,['program'=>$program]);$notice='Program match saved.';
+  }elseif($action==='remove'){
+   $id=orgId($_POST['user_id']??null);$s=orgQuery($pdo,'DELETE FROM organization_officers WHERE organization_id=? AND user_id=?',[$oid,$id]);if($s->rowCount()!==1)throw new DomainException('Access assignment not found.');orgAudit($pdo,$oid,(int)$admin['id'],'org.access_revoke','user',$id);$notice='Organization access revoked.';
+  }else{
+   if(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>190||orgPost('identity_checked')!=='1')throw new DomainException('Enter an email and confirm identity and authorization.');
+   $u=orgQuery($pdo,"SELECT u.id,u.role,ar.role AS global_role FROM users u LEFT JOIN admin_roles ar ON ar.user_id=u.id WHERE u.email=? AND ((u.role='student' AND EXISTS(SELECT 1 FROM organization_members m WHERE m.organization_id=? AND m.user_id=u.id)) OR (u.role='admin' AND EXISTS(SELECT 1 FROM admin_registration_requests r WHERE r.user_id=u.id AND r.account_type='organization' AND r.status='approved')))",[$email,$oid])->fetch();
+   if(!$u)throw new DomainException('Use an existing student member or an approved organization account.');
+   if($u['global_role'])throw new DomainException('This account has an existing university-wide admin role. Use a dedicated organization account or a student member instead; existing central permissions must be reviewed separately.');
+   $current=orgQuery($pdo,"SELECT user_id FROM organization_officers WHERE organization_id=? AND officer_role='president' FOR UPDATE",[$oid])->fetchColumn();
+   if($current&&(int)$current!==(int)$u['id'])throw new DomainException('This organization already has a president. Revoke the old president access before assigning another.');
+   orgQuery($pdo,"INSERT INTO organization_officers (organization_id,user_id,officer_role) VALUES (?,?,'president') ON DUPLICATE KEY UPDATE officer_role='president'",[$oid,$u['id']]);orgAudit($pdo,$oid,(int)$admin['id'],'org.president_assign','user',(int)$u['id']);$notice='President access assigned. Sign in through Organization Portal.';
+  }
+  $pdo->commit();$_SESSION['org_setup_notice']=$notice;header('Location: organization_access.php');exit;
+ }catch(Throwable $ex){if($pdo->inTransaction())$pdo->rollBack();$error=$ex instanceof DomainException?$ex->getMessage():'Unable to save organization access.';if(!($ex instanceof DomainException))error_log('Organization setup failed: '.get_class($ex));}
+}
+$orgs=orgQuery($pdo,'SELECT id,name FROM organizations WHERE archived_at IS NULL ORDER BY name')->fetchAll();
+$officers=orgQuery($pdo,'SELECT o.organization_id,o.user_id,o.officer_role,g.name,u.email FROM organization_officers o JOIN organizations g ON g.id=o.organization_id JOIN users u ON u.id=o.user_id WHERE g.archived_at IS NULL ORDER BY g.name,o.officer_role')->fetchAll();
+function setupToken():void{echo '<input type="hidden" name="csrf_token" value="'.orgEscape(orgCsrf()).'">';}
+function setupOrgs(array $orgs):void{?><label>Organization<select name="organization_id" required><option value="">Select Organization</option><?php foreach($orgs as $o):?><option value="<?= (int)$o['id'] ?>"><?= orgEscape($o['name']) ?></option><?php endforeach;?></select></label><?php }
+?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Organization Access | OneDolphins</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/dashboard.css"><link rel="stylesheet" href="../assets/css/organization-portal.css"></head><body class="dashboard-page org-portal"><div class="dashboard-layout"><?php $adminSidebarPage='organizations.php';require __DIR__.'/../includes/admin_sidebar.php';?><main class="dashboard-main"><section class="admin-welcome"><h1>Organization President &amp; Program Setup</h1><p>Initial authorization for a verified organization or student president.</p></section><?php if($error):?><div class="alert-error"><?= orgEscape($error) ?></div><?php endif;?><?php if($notice):?><div class="alert-success"><?= orgEscape($notice) ?></div><?php endif;?>
+<section class="admin-section"><h2>Assign a President</h2><p>Choose an existing organization, then an existing student member or an approved organization account without a central administrator role.</p><form method="post" class="org-form"><?php setupToken();setupOrgs($orgs);?><label>Account email<input type="email" name="email" maxlength="190" required></label><label><input type="checkbox" name="identity_checked" value="1" required> I verified this person's authority to manage the organization.</label><button class="admin-primary-btn" name="action" value="assign">Assign President</button></form></section><section class="admin-section"><h2>Program Recommendation Setup</h2><form method="post" class="org-form"><?php setupToken();setupOrgs($orgs);?><label>Relevant program<input name="program" maxlength="150" placeholder="BS Information Technology" required></label><button class="admin-primary-btn" name="action" value="program">Add Program Match</button></form></section><section class="admin-section"><h2>Current Organization Access</h2><?php foreach($officers as $o):?><article class="org-note"><strong><?= orgEscape($o['name']) ?></strong><p><?= orgEscape($o['email'].' · '.$o['officer_role']) ?></p><form method="post" onsubmit="return confirm('Revoke this organization access?')"><?php setupToken();?><input type="hidden" name="organization_id" value="<?= (int)$o['organization_id'] ?>"><input type="hidden" name="user_id" value="<?= (int)$o['user_id'] ?>"><button class="admin-secondary-btn" name="action" value="remove">Revoke Access</button></form></article><?php endforeach;?><?php if(!$officers):?><p>No organization access assigned yet.</p><?php endif;?></section></main></div></body></html>

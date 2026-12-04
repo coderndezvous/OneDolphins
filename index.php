@@ -1,4 +1,3 @@
-
 <?php
 $pageTitle = "OneDolphins | Home";
 ?>
@@ -18,7 +17,7 @@ $pageTitle = "OneDolphins | Home";
 
 <header class="navbar">
     <a href="index.php" class="brand">
-        <img src="assets/images/OneDolphinsLogo.svg"
+        <img src="assets/images/sidebar-logo.png"
              alt="OneDolphins Logo">
         <span>OneDolphins</span>
     </a>

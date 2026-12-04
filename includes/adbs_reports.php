@@ -75,7 +75,7 @@ function adbsAnalytics(PDO $pdo, array $schema, array $period): array {
         ['Event registration records without a user or event', ['event_registrations'=>['user_id','event_id'],'users'=>['id'],'events'=>['id']], 'SELECT COUNT(*) FROM event_registrations r LEFT JOIN users u ON u.id=r.user_id LEFT JOIN events e ON e.id=r.event_id WHERE u.id IS NULL OR e.id IS NULL'],
     ];
     foreach ($rules as [$label,$needs,$sql]) $checks[]=['label'=>$label,'value'=>adbsHas($map,$needs)?$pdo->query($sql)->fetchColumn():null];
-    $expected=['admin_password_setups','admin_roles','admin_registration_requests','announcements','audit_logs','email_verification_rate_limits','event_admin_assignments','event_registrations','events','marketplace_products','marketplace_reservations','notifications','organizations','student_email_verifications','users','organization_members','organization_officers','organization_programs','organization_notifications'];
+    $expected=['admin_password_setups','admin_roles','admin_registration_requests','announcements','audit_logs','email_verification_rate_limits','event_admin_assignments','event_registrations','events','marketplace_products','marketplace_reservations','notifications','organizations','student_email_verifications','users','organization_members','organization_officers','organization_programs','organization_notifications','profile_picture_requests'];
     $missing=array_values(array_diff($expected,array_keys($map)));
     $profilePresent=adbsHas($map,['users'=>['profile_picture']]);
     return compact('stats','reports','checks','missing','profilePresent');

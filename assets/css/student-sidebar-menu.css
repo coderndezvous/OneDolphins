@@ -1,0 +1,82 @@
+/* Student-only navigation disclosures. Keep the existing theme and icons. */
+.student-sidebar .student-disclosure-menu {
+    flex-shrink: 0;
+    min-width: 0;
+}
+.student-sidebar .student-disclosure-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    border-radius: 8px;
+}
+.student-sidebar .student-disclosure-row > a {
+    flex: 1 1 auto;
+    min-width: 0;
+    border-radius: 8px 0 0 8px;
+}
+.student-sidebar .student-disclosure-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 0 8px 8px 0;
+    color: #d2deef;
+    background: transparent;
+    cursor: pointer;
+}
+.student-sidebar .student-disclosure-row:hover,
+.student-sidebar .student-disclosure-toggle:hover {
+    background: #ffffff10;
+}
+.student-sidebar .student-disclosure-row > a.active + .student-disclosure-toggle {
+    background: #2a4973;
+    border-color: #6a91c54d;
+    color: #fff;
+}
+.student-sidebar .student-disclosure-toggle:focus-visible {
+    outline: 2px solid #a6c7ff;
+    outline-offset: -3px;
+}
+.student-sidebar .student-disclosure-toggle svg {
+    transition: transform .18s ease;
+}
+.student-sidebar .student-disclosure-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+.student-sidebar .student-disclosure-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 4px 0 5px 20px;
+    padding-left: 9px;
+    border-left: 1px solid #a6c7ff40;
+}
+.student-sidebar .student-disclosure-submenu[hidden] {
+    display: none;
+}
+.dashboard-page .student-sidebar .student-disclosure-submenu a {
+    font-size: 12px;
+    min-height: 36px;
+    padding: 8px 9px;
+}
+@media (max-width: 850px) {
+    .student-sidebar .student-disclosure-menu {
+        flex: 0 1 auto;
+        max-width: 100%;
+    }
+    .student-sidebar .student-disclosure-menu:has(.student-disclosure-submenu:not([hidden])) {
+        flex-basis: 100%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .student-sidebar .student-disclosure-toggle svg { transition: none; }
+}
+
+/* Allow the longer Events submenu label to wrap on narrow screens. */
+.student-sidebar .student-disclosure-submenu a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

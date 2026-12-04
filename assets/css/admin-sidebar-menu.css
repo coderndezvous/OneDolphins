@@ -1,0 +1,88 @@
+/* Administrator-only navigation disclosures. Keep the existing theme and icons. */
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-menu {
+    flex-shrink: 0;
+    min-width: 0;
+}
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    border-radius: 8px;
+}
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-row > a {
+    flex: 1 1 auto;
+    min-width: 0;
+    border-radius: 8px 0 0 8px;
+}
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 0 8px 8px 0;
+    color: #d2deef;
+    background: transparent;
+    cursor: pointer;
+}
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-row:hover,
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-toggle:hover {
+    background: #ffffff10;
+}
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-row > a.active + .admin-disclosure-toggle {
+    background: #2a4973;
+    border-color: #6a91c54d;
+    color: #fff;
+}
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-toggle:focus-visible {
+    outline: 2px solid #a6c7ff;
+    outline-offset: -3px;
+}
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-toggle svg {
+    transition: transform .18s ease;
+}
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 4px 0 5px 20px;
+    padding-left: 9px;
+    border-left: 1px solid #a6c7ff40;
+}
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-submenu[hidden] {
+    display: none;
+}
+.dashboard-page .admin-sidebar:not(.org-sidebar) .admin-disclosure-submenu a {
+    font-size: 12px;
+    min-height: 36px;
+    padding: 8px 9px;
+}
+@media (max-width: 850px) {
+    .admin-sidebar:not(.org-sidebar) .admin-disclosure-menu {
+        flex: 0 1 auto;
+        max-width: 100%;
+    }
+    .admin-sidebar:not(.org-sidebar) .admin-disclosure-menu:has(.admin-disclosure-submenu:not([hidden])) {
+        flex-basis: 100%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .admin-sidebar:not(.org-sidebar) .admin-disclosure-toggle svg { transition: none; }
+}
+
+/* Allow the longer Reservations submenu label to wrap on narrow screens. */
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-submenu a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Keep the parent label readable next to its disclosure button. */
+.admin-sidebar:not(.org-sidebar) .admin-disclosure-row > a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

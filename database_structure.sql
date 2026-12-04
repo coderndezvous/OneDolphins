@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 27, 2026 at 12:28 PM
+-- Generation Time: Dec 03, 2026 at 06:20 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -87,7 +87,8 @@ CREATE TABLE `announcements` (
   `author` varchar(150) NOT NULL,
   `category` varchar(100) NOT NULL,
   `content` text NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `organization_id` int(10) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -103,7 +104,8 @@ CREATE TABLE `audit_logs` (
   `entity_type` varchar(80) NOT NULL,
   `entity_id` int(10) UNSIGNED DEFAULT NULL,
   `details` text DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `organization_id` int(10) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -136,7 +138,8 @@ CREATE TABLE `events` (
   `location` varchar(255) NOT NULL,
   `image` varchar(255) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `archived_at` datetime DEFAULT NULL
+  `archived_at` datetime DEFAULT NULL,
+  `organization_id` int(10) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -259,6 +262,75 @@ CREATE TABLE `organizations` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `organization_members`
+--
+
+CREATE TABLE `organization_members` (
+  `organization_id` int(10) UNSIGNED NOT NULL,
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `joined_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `organization_notifications`
+--
+
+CREATE TABLE `organization_notifications` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `organization_id` int(10) UNSIGNED NOT NULL,
+  `student_id` int(10) UNSIGNED DEFAULT NULL,
+  `message` varchar(500) NOT NULL,
+  `is_read` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `organization_officers`
+--
+
+CREATE TABLE `organization_officers` (
+  `organization_id` int(10) UNSIGNED NOT NULL,
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `officer_role` enum('president','officer') NOT NULL DEFAULT 'officer',
+  `president_organization_id` int(10) UNSIGNED GENERATED ALWAYS AS (case when `officer_role` = 'president' then `organization_id` else NULL end) STORED,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `organization_programs`
+--
+
+CREATE TABLE `organization_programs` (
+  `organization_id` int(10) UNSIGNED NOT NULL,
+  `program` varchar(150) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `profile_picture_requests`
+--
+
+CREATE TABLE `profile_picture_requests` (
+  `student_id` int(10) UNSIGNED NOT NULL,
+  `request_token` char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `photo_filename` varchar(255) DEFAULT NULL,
+  `status` enum('pending','approved','declined') NOT NULL DEFAULT 'pending',
+  `submitted_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `reviewed_by` int(10) UNSIGNED DEFAULT NULL,
+  `reviewed_at` datetime DEFAULT NULL,
+  `decline_reason` varchar(500) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `student_email_verifications`
 --
 
@@ -326,7 +398,8 @@ ALTER TABLE `admin_roles`
 -- Indexes for table `announcements`
 --
 ALTER TABLE `announcements`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_announcement_org` (`organization_id`);
 
 --
 -- Indexes for table `audit_logs`
@@ -334,7 +407,8 @@ ALTER TABLE `announcements`
 ALTER TABLE `audit_logs`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_audit_created` (`created_at`),
-  ADD KEY `idx_audit_admin` (`admin_id`);
+  ADD KEY `idx_audit_admin` (`admin_id`),
+  ADD KEY `idx_audit_org` (`organization_id`);
 
 --
 -- Indexes for table `email_verification_rate_limits`
@@ -347,7 +421,8 @@ ALTER TABLE `email_verification_rate_limits`
 -- Indexes for table `events`
 --
 ALTER TABLE `events`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_event_org` (`organization_id`);
 
 --
 -- Indexes for table `event_admin_assignments`
@@ -399,6 +474,44 @@ ALTER TABLE `notifications`
 ALTER TABLE `organizations`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `unique_organization_name` (`name`);
+
+--
+-- Indexes for table `organization_members`
+--
+ALTER TABLE `organization_members`
+  ADD PRIMARY KEY (`organization_id`,`user_id`),
+  ADD KEY `idx_org_member_user` (`user_id`);
+
+--
+-- Indexes for table `organization_notifications`
+--
+ALTER TABLE `organization_notifications`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_org_note` (`organization_id`,`is_read`,`created_at`),
+  ADD KEY `fk_org_note_student` (`student_id`);
+
+--
+-- Indexes for table `organization_officers`
+--
+ALTER TABLE `organization_officers`
+  ADD PRIMARY KEY (`organization_id`,`user_id`),
+  ADD UNIQUE KEY `uq_org_single_president` (`president_organization_id`),
+  ADD KEY `idx_org_officer_user` (`user_id`);
+
+--
+-- Indexes for table `organization_programs`
+--
+ALTER TABLE `organization_programs`
+  ADD PRIMARY KEY (`organization_id`,`program`);
+
+--
+-- Indexes for table `profile_picture_requests`
+--
+ALTER TABLE `profile_picture_requests`
+  ADD PRIMARY KEY (`student_id`),
+  ADD UNIQUE KEY `uq_profile_request_token` (`request_token`),
+  ADD KEY `idx_profile_request_status` (`status`,`submitted_at`),
+  ADD KEY `fk_profile_request_reviewer` (`reviewed_by`);
 
 --
 -- Indexes for table `student_email_verifications`
@@ -474,6 +587,12 @@ ALTER TABLE `organizations`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `organization_notifications`
+--
+ALTER TABLE `organization_notifications`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
@@ -503,10 +622,23 @@ ALTER TABLE `admin_roles`
   ADD CONSTRAINT `fk_admin_role_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
 --
+-- Constraints for table `announcements`
+--
+ALTER TABLE `announcements`
+  ADD CONSTRAINT `fk_announcement_org` FOREIGN KEY (`organization_id`) REFERENCES `organizations` (`id`);
+
+--
 -- Constraints for table `audit_logs`
 --
 ALTER TABLE `audit_logs`
-  ADD CONSTRAINT `fk_audit_admin` FOREIGN KEY (`admin_id`) REFERENCES `users` (`id`) ON DELETE SET NULL;
+  ADD CONSTRAINT `fk_audit_admin` FOREIGN KEY (`admin_id`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `fk_audit_org` FOREIGN KEY (`organization_id`) REFERENCES `organizations` (`id`);
+
+--
+-- Constraints for table `events`
+--
+ALTER TABLE `events`
+  ADD CONSTRAINT `fk_event_org` FOREIGN KEY (`organization_id`) REFERENCES `organizations` (`id`);
 
 --
 -- Constraints for table `event_admin_assignments`
@@ -544,6 +676,40 @@ ALTER TABLE `marketplace_reservations`
 --
 ALTER TABLE `notifications`
   ADD CONSTRAINT `fk_notification_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `organization_members`
+--
+ALTER TABLE `organization_members`
+  ADD CONSTRAINT `fk_org_member_org` FOREIGN KEY (`organization_id`) REFERENCES `organizations` (`id`),
+  ADD CONSTRAINT `fk_org_member_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `organization_notifications`
+--
+ALTER TABLE `organization_notifications`
+  ADD CONSTRAINT `fk_org_note_org` FOREIGN KEY (`organization_id`) REFERENCES `organizations` (`id`),
+  ADD CONSTRAINT `fk_org_note_student` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `organization_officers`
+--
+ALTER TABLE `organization_officers`
+  ADD CONSTRAINT `fk_org_officer_org` FOREIGN KEY (`organization_id`) REFERENCES `organizations` (`id`),
+  ADD CONSTRAINT `fk_org_officer_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `organization_programs`
+--
+ALTER TABLE `organization_programs`
+  ADD CONSTRAINT `fk_org_program_org` FOREIGN KEY (`organization_id`) REFERENCES `organizations` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `profile_picture_requests`
+--
+ALTER TABLE `profile_picture_requests`
+  ADD CONSTRAINT `fk_profile_request_reviewer` FOREIGN KEY (`reviewed_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `fk_profile_request_student` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

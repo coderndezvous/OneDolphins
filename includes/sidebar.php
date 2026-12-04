@@ -4,6 +4,10 @@
 $activePage = $activePage ?? "";
 $isLoggedIn = isset($_SESSION["user_id"]);
 $unreadNotifications = 0;
+$marketplaceExpanded = in_array($activePage, [
+    'marketplace', 'myreservations', 'seller_reservations'
+], true);
+$eventsExpanded = in_array($activePage, ['events', 'my_events'], true);
 
 if ($isLoggedIn) {
 
@@ -29,12 +33,19 @@ if ($isLoggedIn) {
 ?>
 
 
+<link rel="stylesheet" href="/OneDolphins/assets/css/student-sidebar-menu.css?v=3">
+
+<link rel="stylesheet" href="/OneDolphins/assets/css/sidebar-logo.css?v=20261203-3">
+<?php if ($isLoggedIn): ?>
+    <?php require __DIR__ . "/student_topbar.php"; ?>
+<?php endif; ?>
 <aside class="sidebar student-sidebar">
 
-    <div class="sidebar-brand">
+    <a class="sidebar-brand od-brand-link" href="/OneDolphins/dashboard.php">
+        <img class="od-sidebar-logo" src="/OneDolphins/assets/images/sidebar-logo.png" width="48" height="48" alt="" aria-hidden="true">
         <h2>OneDolphins</h2>
         <p>Student Portal</p>
-    </div>
+    </a>
 
     <nav class="sidebar-nav">
 
@@ -46,26 +57,34 @@ if ($isLoggedIn) {
         <?php endif; ?>
 
         <?php if ($isLoggedIn): ?>
-            <a href="/OneDolphins/marketplace.php"
-               class="<?= $activePage === 'marketplace' ? 'active' : '' ?>">
-                Marketplace
-            </a>
-        <?php endif; ?>
-
-        <?php if ($isLoggedIn): ?>
-            <a href="/OneDolphins/my_reservations.php"
-               class="<?= $activePage === 'myreservations' ? 'active' : '' ?>">
-                My Purchases
-            </a>
-        <?php endif; ?>
-
-
-
-        <?php if ($isLoggedIn): ?>
-            <a href="/OneDolphins/seller_reservations.php"
-               class="<?= $activePage === 'seller_reservations' ? 'active' : '' ?>">
-                Seller Portal
-            </a>
+            <div class="student-disclosure-menu" data-student-menu="Marketplace">
+                <div class="student-disclosure-row">
+                    <a href="/OneDolphins/marketplace.php"
+                       class="<?= $activePage === 'marketplace' ? 'active' : '' ?>"
+                       <?= $activePage === 'marketplace' ? 'aria-current="page"' : '' ?>
+                       data-student-menu-link>Marketplace</a>
+                    <button type="button" class="student-disclosure-toggle"
+                            aria-label="<?= $marketplaceExpanded ? 'Collapse' : 'Expand' ?> Marketplace menu"
+                            aria-expanded="<?= $marketplaceExpanded ? 'true' : 'false' ?>"
+                            aria-controls="student-marketplace-submenu"
+                            data-student-menu-toggle>
+                        <svg width="16" height="16" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="student-disclosure-submenu" id="student-marketplace-submenu"
+                     <?= $marketplaceExpanded ? '' : 'hidden' ?>>
+                    <a href="/OneDolphins/my_reservations.php"
+                       class="<?= $activePage === 'myreservations' ? 'active' : '' ?>"
+                       <?= $activePage === 'myreservations' ? 'aria-current="page"' : '' ?>>My Purchases</a>
+                    <a href="/OneDolphins/seller_reservations.php"
+                       class="<?= $activePage === 'seller_reservations' ? 'active' : '' ?>"
+                       <?= $activePage === 'seller_reservations' ? 'aria-current="page"' : '' ?>>Seller Portal</a>
+                </div>
+            </div>
         <?php endif; ?>
 
         <?php if ($isLoggedIn): ?>
@@ -75,16 +94,35 @@ if ($isLoggedIn) {
             </a>
         <?php endif; ?>
 
-        <a href="events.php"
-           class="<?= $activePage === 'events' ? 'active' : '' ?>">
-            Events
-        </a>
-
         <?php if ($isLoggedIn): ?>
-            <a href="my_events.php"
-                class="<?= $activePage === 'my_events' ? 'active' : '' ?>">
-                    My Registered Events
-            </a>
+            <div class="student-disclosure-menu" data-student-menu="Events">
+                <div class="student-disclosure-row">
+                    <a href="/OneDolphins/events.php"
+                       class="<?= $activePage === 'events' ? 'active' : '' ?>"
+                       <?= $activePage === 'events' ? 'aria-current="page"' : '' ?>
+                       data-student-menu-link>Events</a>
+                    <button type="button" class="student-disclosure-toggle"
+                            aria-label="<?= $eventsExpanded ? 'Collapse' : 'Expand' ?> Events menu"
+                            aria-expanded="<?= $eventsExpanded ? 'true' : 'false' ?>"
+                            aria-controls="student-events-submenu"
+                            data-student-menu-toggle>
+                        <svg width="16" height="16" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="student-disclosure-submenu" id="student-events-submenu"
+                     <?= $eventsExpanded ? '' : 'hidden' ?>>
+                    <a href="/OneDolphins/my_events.php"
+                       class="<?= $activePage === 'my_events' ? 'active' : '' ?>"
+                       <?= $activePage === 'my_events' ? 'aria-current="page"' : '' ?>>My Registered Events</a>
+                </div>
+            </div>
+        <?php else: ?>
+            <a href="events.php"
+               class="<?= $activePage === 'events' ? 'active' : '' ?>">Events</a>
         <?php endif; ?>
 
         <a href="announcements.php"
@@ -146,4 +184,5 @@ if ($isLoggedIn) {
 
 </aside>
 
+<script src="/OneDolphins/assets/js/student-sidebar-menu.js?v=2" defer></script>
 <script src="/OneDolphins/assets/js/sidebar-scroll.js?v=1" defer></script>

@@ -1,0 +1,67 @@
+/* Student-only university header. Desktop header spans the main content column only. */
+.od-student-topbar {
+    --od-topbar-height: 56px;
+    position: relative;
+    z-index: 100;
+    grid-area: topbar;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: var(--od-topbar-height);
+    min-width: 0;
+    padding: 0 24px;
+    background: #0c609d;
+    color: #fff;
+    box-shadow: 0 1px 4px #10264226;
+    border-top: 2px solid #174873;
+}
+.od-topbar-university { display: flex; align-items: center; gap: 11px; min-width: 0; color: #fff; }
+.od-topbar-university img { width: 42px; height: 42px; object-fit: contain; flex: 0 0 42px; }
+.od-topbar-university span { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(15px, 1.55vw, 25px); font-weight: 600; font-variant: small-caps; line-height: 1.15; }
+.od-university-short { display: none; }
+.od-account-dropdown { position: relative; flex: 0 1 auto; min-width: 0; max-width: 46%; }
+.od-account-trigger { display: flex; align-items: center; gap: 9px; color: #fff; padding: 4px 7px; border-radius: 6px; cursor: pointer; list-style: none; min-height: 44px; }
+.od-account-trigger::-webkit-details-marker { display: none; }
+.od-account-trigger::marker { content: ''; }
+.od-account-trigger:hover, .od-account-dropdown[open] .od-account-trigger { background: #ffffff16; }
+.od-account-trigger:focus-visible, .od-topbar-university:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.od-account-avatar { width: 34px; height: 34px; flex: 0 0 34px; position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid #ffffff70; border-radius: 50%; background: #e3eefb; color: #18365d; }
+.od-account-initials { font-size: 13px; font-weight: 700; text-transform: uppercase; }
+.od-account-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.od-account-avatar img[hidden] { display: none; }
+.od-account-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; font-weight: 500; text-transform: uppercase; }
+.od-account-chevron { flex-shrink: 0; }
+.od-account-dropdown[open] .od-account-chevron { transform: rotate(180deg); }
+.od-account-popup { position: absolute; top: calc(100% + 9px); right: 0; width: 248px; max-width: calc(100vw - 24px); background: #fff; color: #102642; border: 1px solid #d9e3ef; border-radius: 10px; box-shadow: 0 12px 28px #10264230; padding: 7px; }
+.od-account-dropdown:not([open]) .od-account-popup { display: none; }
+.od-account-info { display: grid; gap: 4px; padding: 11px 10px; margin-bottom: 5px; border-bottom: 1px solid #e1e8f0; overflow-wrap: anywhere; }
+.od-account-info strong { font-size: 13px; line-height: 1.4; }
+.od-account-info span { color: #617187; font-size: 11px; }
+.od-account-popup form { margin: 0; padding: 0; }
+.od-account-popup .od-account-action { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 10px; border: 0; border-radius: 6px; background: transparent; color: #18365d; text-align: left; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.od-account-popup .od-account-action:hover, .od-account-popup .od-account-action:focus-visible { background: #edf3fc; outline: none; }
+.od-account-popup .od-account-logout { color: #a33138; }
+.od-account-popup .od-account-logout:hover, .od-account-popup .od-account-logout:focus-visible { background: #fff0f0; }
+@media (min-width: 851px) {
+    body.dashboard-page .dashboard-layout:has(> .od-student-topbar) {
+        display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 56px minmax(0, 1fr); grid-template-areas: 'sidebar topbar' 'sidebar main';
+        height: 100vh; height: 100dvh; min-height: 0; overflow: hidden;
+    }
+    body.dashboard-page .dashboard-layout:has(> .od-student-topbar) > .student-sidebar { grid-area: sidebar; height: 100%; min-height: 0; }
+    body.dashboard-page .dashboard-layout:has(> .od-student-topbar) > .dashboard-main { grid-area: main; height: 100%; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; }
+}
+@media (max-width: 850px) {
+    .od-student-topbar { position: sticky; top: 0; flex: 0 0 56px; width: 100%; padding: 0 12px; }
+    .od-topbar-university { gap: 7px; }
+    .od-topbar-university img { width: 34px; height: 34px; flex-basis: 34px; }
+    .od-topbar-university .od-university-full { display: none; }
+    .od-topbar-university .od-university-short { display: inline; font-size: 15px; }
+    .od-account-dropdown { max-width: 45%; }
+    .od-account-trigger { gap: 5px; padding: 4px; }
+    .od-account-name { font-size: 11px; }
+}
+@media (max-width: 480px) {
+    .od-account-name { display: none; }
+    .od-account-dropdown { max-width: none; }
+}

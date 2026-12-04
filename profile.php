@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/includes/auth.php";
 require_once __DIR__ . "/config/database.php";
-require_once __DIR__ . "/includes/profile_images.php";
+require_once __DIR__ . "/includes/profile_picture_requests.php";
 
 header("Cache-Control: no-store, private");
 
@@ -68,34 +68,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $action = $_POST["action"] ?? "";
 
     if ($action === "update_picture") {
-        $newPhoto = null;
         try {
-            $newPhoto = storeStudentPhoto();
-            if ($newPhoto === null) {
-                throw new DomainException("Choose a PNG or JPEG picture first.");
-            }
-            // Compare-and-swap prevents two simultaneous uploads from overwriting each other.
-            $stmt = $pdo->prepare("UPDATE users SET profile_picture = :picture
-                WHERE id = :id AND role = 'student' AND profile_picture <=> :old_picture");
-            $stmt->execute([
-                'picture' => $newPhoto,
-                'id' => $userId,
-                'old_picture' => $user['profile_picture']
-            ]);
-            if ($stmt->rowCount() !== 1) {
-                deleteStudentPhoto($newPhoto);
-                throw new DomainException("Your picture changed elsewhere. Please retry.");
-            }
-            deleteStudentPhoto($user['profile_picture']);
-            $_SESSION['profile_notice'] = 'Profile picture updated successfully.';
+            submitProfilePictureRequest($pdo, $userId);
+            $_SESSION['profile_notice'] = 'Your new profile picture has been sent to the administrators for verification. Your current photo will remain until it is approved.';
+            $_SESSION['profile_picture_submitted'] = true;
             header('Location: profile.php');
             exit;
         } catch (DomainException $ex) {
             $errors[] = $ex->getMessage();
         } catch (Throwable $ex) {
-            // On uncertain database failures retain the file rather than deleting a possibly committed picture.
             error_log($ex->getMessage());
-            $errors[] = "Unable to update your profile picture. Please try again.";
+            $errors[] = 'Unable to submit your profile picture. Please try again.';
         }
 
     } elseif ($action === "change_password") {
@@ -189,6 +172,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // Show genuine success messages only after successful writes.
 $notice = $_SESSION['profile_notice'] ?? '';
 unset($_SESSION['profile_notice']);
+$showApprovalPopup = !empty($_SESSION['profile_picture_submitted']);
+unset($_SESSION['profile_picture_submitted']);
+$pictureRequest = latestProfilePictureRequest($pdo, $userId);
+$picturePending = ($pictureRequest['status'] ?? '') === 'pending';
 $hasPhoto = validStudentPhotoName($user['profile_picture']) && is_file(studentPhotoDirectory() . '/' . $user['profile_picture']);
 $yearLabels = [
     1 => "1st Year",
@@ -215,6 +202,8 @@ $yearLabels = [
     <link rel="stylesheet" href="/OneDolphins/assets/css/password-toggle.css?v=1">
     <link rel="stylesheet" href="/OneDolphins/assets/css/student-profile.css?v=2">
     <script src="/OneDolphins/assets/js/password-toggle.js?v=1" defer></script>
+    <link rel="stylesheet" href="/OneDolphins/assets/css/profile-picture-approval.css?v=2">
+    <script src="/OneDolphins/assets/js/profile-picture-approval.js?v=2" defer></script>
 </head>
 
 <body class="dashboard-page">
@@ -269,7 +258,10 @@ $yearLabels = [
                 </summary>
                 <div class="profile-hero-editor-panel">
                     <h2>Change profile picture</h2>
-                    <p class="profile-editor-description">Personalize your account with a new photo. Your official student details remain read-only.</p>
+                    <p class="profile-editor-description">Administrator approval required. Submit a new photo for verification; your current photo will remain visible until approved. Your official student details remain read-only.</p>
+                <?php if ($picturePending): ?>
+                    <p class="od-picture-status od-picture-pending">Your photo is awaiting verification. You can submit another after this request is reviewed.</p>
+                <?php else: ?>
                 <form method="POST" enctype="multipart/form-data" class="admin-form profile-photo-form profile-hero-photo-form">
                     <input type="hidden" name="action" value="update_picture">
                     <input type="hidden" name="csrf_token" value="<?= e($_SESSION['profile_csrf']) ?>">
@@ -279,13 +271,27 @@ $yearLabels = [
                             <input type="file" id="profile_picture" name="profile_picture" accept="image/png,image/jpeg" required>
                         </div>
                         <p class="profile-note">JPG or PNG, up to 2 MB and 2048 × 2048 pixels.</p>
-                        <button type="submit" class="admin-primary-btn">Save Profile Picture</button>
+                        <button type="submit" class="admin-primary-btn">Submit for Verification</button>
                     </div>
                 </form>
+                <?php endif; ?>
                 </div>
             </details>
         </section>
 
+        <?php if ($picturePending): ?>
+            <div class="od-picture-status od-picture-pending" role="status"><strong>Profile picture awaiting verification</strong><br>Your current photo stays visible until the request is approved.</div>
+        <?php elseif (($pictureRequest['status'] ?? '') === 'declined'): ?>
+            <div class="od-picture-status od-picture-declined" role="status"><strong>Profile picture declined</strong><br><?= e($pictureRequest['decline_reason']) ?>. You may submit a different photo.</div>
+        <?php endif; ?>
+        <?php if ($showApprovalPopup): ?>
+            <dialog id="od-picture-submitted" class="od-picture-dialog" aria-labelledby="od-picture-dialog-title">
+                <div class="od-picture-dialog-icon" aria-hidden="true">&#10003;</div>
+                <h2 id="od-picture-dialog-title">Submitted for verification</h2>
+                <p>Your new profile picture has been sent to the administrators for verification. Your current photo will remain until it is approved.</p>
+                <form method="dialog"><button class="admin-primary-btn" autofocus>Okay</button></form>
+            </dialog>
+        <?php endif; ?>
         <?php if ($notice !== ""): ?>
             <div class="alert-success">
                 <?= e($notice) ?>

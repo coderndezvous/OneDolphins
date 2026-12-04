@@ -1,0 +1,18 @@
+/* Organization-only navigation: preserve the shared outline icons. */
+.org-portal .org-sidebar .org-events-menu { flex-shrink: 0; min-width: 0; }
+.org-portal .org-sidebar .org-events-menu-row { display:flex; align-items:stretch; gap:0; border-radius:8px; }
+.org-portal .org-sidebar .org-events-menu-row > a { flex:1 1 auto; min-width:0; border-radius:8px 0 0 8px; white-space:normal; overflow-wrap:anywhere; }
+.org-portal .org-sidebar .org-events-toggle { display:inline-flex; align-items:center; justify-content:center; flex:0 0 34px; padding:0; margin:0; border:1px solid transparent; border-radius:0 8px 8px 0; color:#d2deef; background:transparent; cursor:pointer; box-shadow:none; }
+.org-portal .org-sidebar .org-events-toggle:hover { background:#ffffff10; }
+.org-portal .org-sidebar .org-events-menu-row > a.active + .org-events-toggle { background:#2a4973; border-color:#6a91c54d; color:#fff; }
+.org-portal .org-sidebar .org-events-toggle:focus-visible { outline:2px solid #a6c7ff; outline-offset:-3px; }
+.org-portal .org-sidebar .org-events-toggle svg { transition:transform .18s ease; }
+.org-portal .org-sidebar .org-events-toggle[aria-expanded="true"] svg { transform:rotate(180deg); }
+.org-portal .org-sidebar .org-events-submenu { display:flex; flex-direction:column; gap:3px; margin:4px 0 5px 20px; padding-left:9px; border-left:1px solid #a6c7ff40; }
+.org-portal .org-sidebar .org-events-submenu[hidden] { display:none; }
+.org-portal .org-sidebar .sidebar-nav .org-events-submenu a { font-size:12px; min-height:36px; padding:8px 9px; white-space:normal; overflow-wrap:anywhere; }
+@media(max-width:850px) {
+ .org-portal .org-sidebar .org-events-menu { flex:0 1 auto; max-width:100%; }
+ .org-portal .org-sidebar .org-events-menu:has(.org-events-submenu:not([hidden])) { flex-basis:100%; }
+}
+@media(prefers-reduced-motion:reduce) { .org-portal .org-sidebar .org-events-toggle svg { transition:none; } }

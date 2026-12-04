@@ -45,6 +45,7 @@ $stmt = $pdo->prepare(
      WHERE p.id = :id
      AND p.status = 'approved'
      AND p.archived_at IS NULL
+        AND (p.category <> 'Organization Merchandise' OR (o.id IS NOT NULL AND o.archived_at IS NULL))
      LIMIT 1"
 );
 

@@ -1,0 +1,29 @@
+/* Announcement details only; does not change other detail cards. */
+.od-announcement-page { width:100%; min-width:0; color:#132b49; }
+.od-announcement-page svg { width:20px; height:20px; flex-shrink:0; }
+.od-ann-back { display:inline-flex; align-items:center; gap:8px; color:#2457a8; font-size:13px; font-weight:650; margin:0 0 18px; padding:7px 0; }
+.od-ann-back:hover { text-decoration:underline; }
+.od-ann-back svg { width:17px; height:17px; }
+.od-announcement-article { overflow:hidden; border:1px solid #dce4ee; border-radius:18px; background:#fff; box-shadow:0 10px 28px rgba(23,43,72,.07); }
+.od-ann-hero { position:relative; padding:clamp(24px,3.1vw,42px); background:linear-gradient(116deg,#102846 0%,#1e416d 70%,#305886 100%); color:white; border-top:4px solid #b39a63; }
+.od-ann-kicker { display:flex; align-items:center; flex-wrap:wrap; gap:12px; font-size:11px; letter-spacing:.085em; text-transform:uppercase; font-weight:650; color:#dce8f7; }
+.od-ann-hero-icon { display:grid; place-items:center; width:37px; height:37px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.20); border-radius:11px; color:#e9d8b0; }
+.od-ann-category { display:inline-flex; align-items:center; max-width:100%; overflow-wrap:anywhere; border:1px solid rgba(255,255,255,.23); background:rgba(255,255,255,.10); border-radius:999px; padding:6px 11px; font-size:11px; letter-spacing:0; text-transform:none; color:#f5e4bc; }
+.od-ann-hero h1 { margin:20px 0 0; font-size:clamp(26px,3.2vw,40px); line-height:1.2; font-weight:750; letter-spacing:-.025em; color:#fff; overflow-wrap:anywhere; }
+.od-ann-meta { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:24px; padding:24px clamp(24px,3.1vw,42px); background:#f7f9fc; border-bottom:1px solid #e3e9f1; }
+.od-ann-meta-item { display:flex; align-items:center; gap:12px; min-width:0; }
+.od-ann-meta-item > div { min-width:0; overflow-wrap:anywhere; }
+.od-ann-meta-icon { display:grid; place-items:center; background:#e8eef8; color:#315b92; border-radius:10px; width:40px; height:40px; flex:0 0 40px; }
+.od-ann-meta-label { display:block; font-size:11px; font-weight:650; color:#64758a; margin-bottom:4px; }
+.od-ann-meta-item strong,.od-ann-meta-item time { display:block; font-size:14px; font-weight:650; line-height:1.45; color:#203a5b; }
+.od-ann-message { padding:clamp(24px,3.1vw,42px); min-height:150px; }
+.od-ann-message h2 { font-size:16px; font-weight:700; margin:0 0 16px; color:#132b49; }
+.od-ann-message h2::after { content:""; display:block; width:30px; height:3px; background:#b39a63; border-radius:3px; margin-top:10px; }
+.od-ann-content { max-width:80ch; color:#34475e; font-size:16px; line-height:1.85; overflow-wrap:anywhere; }
+.od-ann-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; border-top:1px solid #e3e9f1; background:#fcfdff; padding:18px clamp(24px,3.1vw,42px); }
+.od-ann-footer > span { display:inline-flex; align-items:center; gap:8px; color:#697b90; font-size:12px; }
+.od-ann-footer > span svg { width:16px; height:16px; }
+.od-ann-footer a { display:inline-flex; align-items:center; gap:7px; color:#2457a8; font-size:13px; font-weight:650; }
+.od-ann-footer a:hover { text-decoration:underline; }
+.od-announcement-page a:focus-visible { outline:2px solid #2457a8; outline-offset:4px; border-radius:4px; }
+@media (max-width:650px) { .od-ann-meta { grid-template-columns:minmax(0,1fr); gap:18px; } .od-ann-hero,.od-ann-message { padding:24px 20px; } .od-ann-meta,.od-ann-footer { padding:18px 20px; } .od-ann-kicker { gap:8px; } .od-ann-content { font-size:15px; } }

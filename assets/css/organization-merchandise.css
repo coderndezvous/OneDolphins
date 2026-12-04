@@ -1,0 +1,43 @@
+.org-portal .sidebar-nav a[href="index.php?tab=merchandise"]::before{display:block;--od-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M4 8h16l1 13H3L4 8Z'/%3E%3Cpath d='M8 9V6a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
+.od-merch{color:#102642;min-width:0}.od-merch .org-stat{position:relative;padding-top:27px;box-shadow:0 4px 16px #18365d08}.od-merch .org-stat:before{content:"";position:absolute;left:20px;top:12px;width:28px;height:3px;border-radius:2px;background:#b39a63}.od-merch .org-stat small{display:block;color:#52637a;font-size:12px;margin-top:6px}.od-merch-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #dce4ee}.od-merch-heading h2{margin:4px 0 6px!important;padding:0!important;border:0!important;color:#102642}.od-merch-heading p{margin:0;color:#52637a;line-height:1.6}.od-merch-kicker{color:#927b49;font-size:11px;font-weight:700;letter-spacing:.12em}.od-merch-pill{display:inline-flex;align-items:center;background:#edf1f7;color:#52637a;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600;white-space:nowrap}.od-merch-pill.is-live{background:#e5f5eb;color:#17633a}.org-portal .od-merch-form{max-width:none;gap:16px}.od-merch-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.od-merch-wide{grid-column:1/-1}.od-merch-upload{border:1px dashed #b9c9e0;padding:16px;border-radius:10px;background:#f6f9fd}.od-merch-upload small{font-weight:400;color:#52637a;display:block;margin-top:8px}.od-merch-empty{text-align:center;padding:32px 16px;border:1px dashed #dce4ee;border-radius:12px;background:#f8fafd}.od-merch-empty span{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#e8eef9;color:#2457b5}.od-merch-empty svg{width:28px;height:28px}.od-merch-empty h3{margin:12px 0 5px}.od-merch-empty p{color:#52637a;margin:0}.od-merch-card{border:1px solid #dce4ee;border-radius:12px;background:#fff;padding:18px;margin-top:14px;overflow-wrap:anywhere}.od-merch-product{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:start}.od-merch-photo{aspect-ratio:1;background:#eef3fa;display:grid;place-items:center;overflow:hidden;border-radius:10px;color:#60738e;font-size:12px}.od-merch-photo img{width:100%;height:100%;object-fit:cover;display:block}.od-merch-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.od-merch-title h3{margin:0;color:#102642;font-size:18px}.od-merch-description{white-space:pre-wrap;color:#52637a;margin:9px 0;line-height:1.55}.od-merch-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#52637a;font-size:13px}.od-merch-meta strong{font-size:20px;color:#102642}.od-merch-hint{font-size:13px;color:#805c24;background:#fff7e7;border-radius:8px;padding:10px;margin:12px 0 0}.od-merch-actions{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-top:16px;border-top:1px solid #e3e9f1;padding-top:14px}.org-portal .od-merch-edit{margin:0;flex:1;min-width:150px}.od-merch-edit summary{display:inline-block;padding:10px 14px;border:1px solid #c2d0e4;border-radius:8px;cursor:pointer}.od-merch-edit summary:hover{background:#edf3fc}.od-merch-edit[open]{flex-basis:100%}.od-merch-foot{font-size:13px;color:#52637a;margin:20px 0 0;line-height:1.6}.od-merch-actions form{margin:0}
+@media(max-width:640px){.od-merch-fields{grid-template-columns:minmax(0,1fr)}.od-merch-product{grid-template-columns:85px minmax(0,1fr);gap:12px}.od-merch-card{padding:12px}.od-merch-title h3{font-size:16px}.od-merch-meta{gap:8px}.od-merch-meta strong{font-size:17px}.od-merch-heading{gap:8px}}
+
+/* Organization sidebar: reuse the shared portal outline icons for tab-based links. */
+.org-portal .org-sidebar .sidebar-nav a[href^="index.php?tab="]::before {
+    display: block;
+    content: "";
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    background: currentColor;
+    -webkit-mask: var(--od-icon) center / contain no-repeat;
+    mask: var(--od-icon) center / contain no-repeat;
+    opacity: .88;
+}
+.org-portal .org-sidebar .sidebar-nav a[href="index.php?tab=dashboard"] {
+    --od-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3C%2Fsvg%3E");
+}
+.org-portal .org-sidebar .sidebar-nav a[href="index.php?tab=events"] {
+    --od-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%203v4m10-4v4M3%2011h18m-13%205h2m4%200h2%22%2F%3E%3C%2Fsvg%3E");
+}
+.org-portal .org-sidebar .sidebar-nav a[href="index.php?tab=announcements"] {
+    --od-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%209v6h4l11%204V5L7%209H3zm4%206%202%206h3l-2-5m11-6v4%22%2F%3E%3C%2Fsvg%3E");
+}
+.org-portal .org-sidebar .sidebar-nav a[href="index.php?tab=registrations"] {
+    --od-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M3%2020v-2a6%206%200%200%201%2012%200v2m2-6h5m-2.5-2.5v5%22%2F%3E%3C%2Fsvg%3E");
+}
+.org-portal .org-sidebar .sidebar-nav a[href="index.php?tab=notifications"] {
+    --od-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%208a6%206%200%200%200-12%200c0%207-3%208-3%209h18c0-1-3-2-3-9zm-8%2012a2%202%200%200%200%204%200%22%2F%3E%3C%2Fsvg%3E");
+}
+.org-portal .org-sidebar .sidebar-nav a[href="index.php?tab=attendance"] {
+    --od-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%209V4h5m8%200h5v5m0%206v5h-5m-8%200H3v-5M7%2012h10m-8%203%202%202%204-4%22%2F%3E%3C%2Fsvg%3E");
+}
+.org-portal .org-sidebar .sidebar-nav a[href="index.php?tab=reports"] {
+    --od-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%203v18h17M9%2017v-5m5%205V8m5%209V5%22%2F%3E%3C%2Fsvg%3E");
+}
+.org-portal .org-sidebar .sidebar-nav a[href="index.php?tab=audit"] {
+    --od-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%203h10v3H7zM7%205H4v16h16V5h-3M8%2011h8m-8%204h8m-8%203h5%22%2F%3E%3C%2Fsvg%3E");
+}
+.org-portal .org-sidebar .sidebar-nav a[href="index.php?tab=access"] {
+    --od-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l8%203v6c0%205-4%208-8%209-4-1-8-4-8-9V6l8-3zM9%2012l2%202%204-4%22%2F%3E%3C%2Fsvg%3E");
+}

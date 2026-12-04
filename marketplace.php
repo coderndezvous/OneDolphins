@@ -48,7 +48,8 @@ $sql = "SELECT p.*, u.first_name, u.last_name,
         LEFT JOIN organizations o
             ON o.id = p.organization_id
         WHERE p.status = 'approved'
-        AND p.archived_at IS NULL";
+        AND p.archived_at IS NULL
+        AND (p.category <> 'Organization Merchandise' OR (o.id IS NOT NULL AND o.archived_at IS NULL))";
 
 $params = [];
 

@@ -160,6 +160,7 @@ function e($value) {
     <link rel="stylesheet" href="/OneDolphins/assets/css/password-toggle.css?v=1">
     <script src="/OneDolphins/assets/js/password-toggle.js?v=1" defer></script>
     <link rel="stylesheet" href="/OneDolphins/assets/css/registration-verification.css?v=1">
+    <link rel="stylesheet" href="/OneDolphins/assets/css/google-student-auth.css?v=1">
     <script src="/OneDolphins/assets/js/registration-verification.js?v=1" defer></script>
 </head>
 <body class="register-page">
@@ -181,6 +182,11 @@ function e($value) {
                         <p><?= e($error) ?></p>
                     <?php endforeach; ?>
                 </div>
+            <?php endif; ?>
+
+            <?php if (!isset($_SESSION['org_user_id'])): ?>
+                <?php require __DIR__ . '/includes/google_student_button.php'; ?>
+                <div class="od-google-divider"><span>or create an account manually</span></div>
             <?php endif; ?>
 
             <form action="register.php" method="POST" id="registration-form" data-verified-email="<?= e($verified ? $email : '') ?>">

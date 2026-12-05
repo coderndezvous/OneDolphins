@@ -1,0 +1,94 @@
+/* Student dashboard only. Shared sidebar, topbar, and other pages remain untouched. */
+.od-student-dashboard .od-feed-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.od-student-dashboard .od-feed-panel {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #dce4ee;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(20, 43, 76, .055);
+    overflow: hidden;
+}
+.od-student-dashboard .od-feed-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 21px 22px;
+    border-bottom: 1px solid #e7edf4;
+}
+.od-student-dashboard .od-feed-heading-icon,
+.od-student-dashboard .od-feed-news-icon,
+.od-student-dashboard .od-feed-empty-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #edf4ff;
+    color: #295b9e;
+    border: 1px solid #dfebfa;
+    border-radius: 12px;
+}
+.od-student-dashboard .od-feed-heading-icon { width: 44px; height: 44px; }
+.od-student-dashboard .od-feed-heading-icon--news { background: #eef1f7; color: #304f78; border-color: #e1e7f0; }
+.od-student-dashboard .od-feed-heading-copy { min-width: 0; flex: 1; }
+.od-student-dashboard .od-feed-heading h2 { color: #142b49; font-size: 19px; line-height: 1.25; letter-spacing: -.025em; font-weight: 700; margin: 0 0 4px; }
+.od-student-dashboard .od-feed-heading p { color: #66768a; font-size: 12px; line-height: 1.45; margin: 0; }
+.od-student-dashboard .od-feed-grid svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.od-student-dashboard .od-feed-view-all,
+.od-student-dashboard .od-feed-action,
+.od-student-dashboard .od-feed-empty-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #2455a1;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    border-radius: 8px;
+    line-height: 1.4;
+}
+.od-student-dashboard .od-feed-view-all { white-space: nowrap; padding: 8px 10px; border: 1px solid #dce6f3; background: #f6f9fe; margin-left: auto; }
+.od-student-dashboard .od-feed-view-all svg { width: 15px; height: 15px; }
+.od-student-dashboard .od-feed-view-all:hover,
+.od-student-dashboard .od-feed-empty-link:hover { background: #e8f0fe; border-color: #baccdf; }
+.od-student-dashboard .od-feed-action:hover { color: #183a71; text-decoration: underline; text-underline-offset: 3px; }
+.od-student-dashboard .od-feed-grid a:focus-visible { outline: 3px solid #6997d4; outline-offset: 3px; }
+.od-student-dashboard .od-feed-items { padding: 0 22px; }
+.od-student-dashboard .od-feed-item { display: flex; align-items: flex-start; gap: 14px; padding: 20px 0; min-width: 0; }
+.od-student-dashboard .od-feed-item + .od-feed-item { border-top: 1px solid #e7edf4; }
+.od-student-dashboard .od-feed-item-body { flex: 1; min-width: 0; }
+.od-student-dashboard .od-feed-calendar { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 53px; width: 53px; min-height: 62px; border-radius: 11px; background: #eff5fd; border: 1px solid #dce9f8; color: #214e8c; padding: 8px 4px; }
+.od-student-dashboard .od-feed-calendar span { text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+.od-student-dashboard .od-feed-calendar strong { font-size: 23px; font-weight: 750; line-height: 1.25; }
+.od-student-dashboard .od-feed-news-icon { width: 42px; height: 42px; border-radius: 10px; color: #607da6; background: #f5f8fc; border: 1px solid #e4ebf4; }
+.od-student-dashboard .od-feed-organizer { display: block; font-size: 11px; font-weight: 650; color: #365f95; line-height: 1.45; overflow-wrap: anywhere; margin-bottom: 5px; }
+.od-student-dashboard .od-feed-item h3 { color: #142b49; font-weight: 700; font-size: 17px; line-height: 1.4; letter-spacing: -.015em; margin: 0 0 7px; overflow-wrap: anywhere; }
+.od-student-dashboard .od-feed-meta { display: flex; flex-wrap: wrap; gap: 5px 14px; color: #66768a; font-size: 12px; line-height: 1.5; }
+.od-student-dashboard .od-feed-meta span { display: inline-flex; align-items: flex-start; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
+.od-student-dashboard .od-feed-meta svg { width: 15px; height: 15px; margin-top: 1px; }
+.od-student-dashboard .od-feed-preview { color: #46576c; line-height: 1.65; font-size: 13px; white-space: pre-line; overflow-wrap: anywhere; margin: 11px 0 0; }
+.od-student-dashboard .od-feed-action { margin-top: 12px; justify-content: flex-start; padding: 3px 0; }
+.od-student-dashboard .od-feed-empty { min-height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 23px 20px 25px; gap: 8px; }
+.od-student-dashboard .od-feed-empty-icon { width: 48px; height: 48px; border-radius: 14px; margin-bottom: 3px; }
+.od-student-dashboard .od-feed-empty-icon svg { width: 23px; height: 23px; }
+.od-student-dashboard .od-feed-empty h3 { color: #203750; font-size: 16px; line-height: 1.4; margin: 0; }
+.od-student-dashboard .od-feed-empty p { color: #68798d; font-size: 13px; line-height: 1.55; margin: 0; max-width: 280px; }
+.od-student-dashboard .od-feed-empty-link { padding: 8px 13px; border: 1px solid #dce6f3; background: #f6f9fe; margin-top: 5px; }
+@media (max-width: 1280px) {
+    .od-student-dashboard .od-feed-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 550px) {
+    .od-student-dashboard .od-feed-heading { padding: 16px; gap: 10px; flex-wrap: wrap; }
+    .od-student-dashboard .od-feed-heading-icon { width: 38px; height: 38px; }
+    .od-student-dashboard .od-feed-heading h2 { font-size: 17px; }
+    .od-student-dashboard .od-feed-heading p { font-size: 12px; }
+    .od-student-dashboard .od-feed-view-all { margin-left: 48px; }
+    .od-student-dashboard .od-feed-items { padding: 0 16px; }
+    .od-student-dashboard .od-feed-item { gap: 10px; }
+    .od-student-dashboard .od-feed-calendar { flex-basis: 45px; width: 45px; }
+}

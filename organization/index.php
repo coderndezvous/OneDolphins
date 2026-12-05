@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__.'/auth.php';
 require_once __DIR__.'/../includes/notifications.php';
+require_once __DIR__.'/../includes/announcement_categories.php';
 require_once __DIR__.'/../includes/event_images.php';
 require_once __DIR__.'/../includes/organization_merchandise.php';
 $tabs=['dashboard'=>'Dashboard','events'=>'Manage Events','merchandise'=>'Manage Merchandise','announcements'=>'Manage Announcements','registrations'=>'Manage Registered Students','notifications'=>'Notifications','attendance'=>'Attendance Monitoring','reports'=>'Attendance Reports','audit'=>'Audit Logs','access'=>'Access Management'];
@@ -36,9 +37,9 @@ if($_SERVER['REQUEST_METHOD']==='POST' && ($tab==='merchandise' || str_starts_wi
    case 'archive_event':
     $tab='events';$old=ownedEvent($pdo,$org,$id,true);if($old['archived_at'])throw new DomainException('Event already archived.');orgQuery($pdo,'UPDATE events SET archived_at=NOW() WHERE id=? AND organization_id=?',[$id,$org]);orgAudit($pdo,$org,$orgUser,'org.event_archive','event',$id);$notice='Event archived.';break;
    case 'save_announcement':
-    $tab='announcements';$title=field('title',200);$content=field('content',60000);
-    if($id){if(!orgQuery($pdo,'SELECT id FROM announcements WHERE id=? AND organization_id=? FOR UPDATE',[$id,$org])->fetchColumn())throw new DomainException('Announcement not found.');orgQuery($pdo,'UPDATE announcements SET title=?,content=? WHERE id=? AND organization_id=?',[$title,$content,$id,$org]);}
-    else{orgQuery($pdo,"INSERT INTO announcements (title,author,category,content,organization_id) VALUES (?,?,'Organization',?,?)",[$title,$orgAccess['name'],$content,$org]);$id=(int)$pdo->lastInsertId();notifyStudentsAboutAnnouncement($pdo,$id,$title,$orgAccess['name']);}
+    $tab='announcements';$title=field('title',200);$content=field('content',60000);$announcementCategory=odAnnouncementCategoryForOrganization($pdo,$org);
+    if($id){if(!orgQuery($pdo,'SELECT id FROM announcements WHERE id=? AND organization_id=? FOR UPDATE',[$id,$org])->fetchColumn())throw new DomainException('Announcement not found.');orgQuery($pdo,'UPDATE announcements SET title=?,content=?,category=? WHERE id=? AND organization_id=?',[$title,$content,$announcementCategory,$id,$org]);}
+    else{orgQuery($pdo,"INSERT INTO announcements (title,author,category,content,organization_id) VALUES (?,?,?,?,?)",[$title,$orgAccess['name'],$announcementCategory,$content,$org]);$id=(int)$pdo->lastInsertId();notifyStudentsAboutAnnouncement($pdo,$id,$title,$orgAccess['name']);}
     orgAudit($pdo,$org,$orgUser,'org.announcement_save','announcement',$id);$notice='Announcement saved.';break;
    case 'delete_announcement':
     $tab='announcements';$s=orgQuery($pdo,'DELETE FROM announcements WHERE id=? AND organization_id=?',[$id,$org]);if($s->rowCount()!==1)throw new DomainException('Announcement not found.');orgAudit($pdo,$org,$orgUser,'org.announcement_delete','announcement',$id);$notice='Announcement deleted.';break;

@@ -60,6 +60,7 @@ function e($value) {
     <title>Dashboard | OneDolphins</title>
     <link rel="stylesheet" href="/OneDolphins/assets/css/style.css?v=4">
     <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/student-dashboard-feed.css?v=20261205-1">
 </head>
 <body class="dashboard-page">
 
@@ -67,7 +68,7 @@ function e($value) {
 
         <?php include __DIR__ . "/includes/sidebar.php"; ?>
 
-        <main class="dashboard-main">
+        <main class="dashboard-main od-student-dashboard">
 
             <header class="dashboard-header">
                 <h1>
@@ -102,106 +103,85 @@ function e($value) {
 
             </section>
 
-            <section class="dashboard-content">
-    <h2>Upcoming Events</h2>
+            <div class="od-feed-grid">
+                <section class="od-feed-panel" aria-labelledby="od-upcoming-heading">
+                    <header class="od-feed-heading">
+                        <div class="od-feed-heading-icon od-feed-heading-icon--events" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3m3 0h2"/></svg>
+                        </div>
+                        <div class="od-feed-heading-copy">
+                            <h2 id="od-upcoming-heading">Upcoming Events</h2>
+                            <p>Find your next campus activity.</p>
+                        </div>
+                        <a class="od-feed-view-all" href="events.php" aria-label="View all events">View all <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+                    </header>
+                    <?php if (empty($upcomingEvents)): ?>
+                        <div class="od-feed-empty">
+                            <div class="od-feed-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m6 5h6"/></svg></div>
+                            <h3>No upcoming events yet</h3>
+                            <p>New university and organization events will appear here when posted.</p>
+                            <a class="od-feed-empty-link" href="events.php">Browse events <span aria-hidden="true">→</span></a>
+                        </div>
+                    <?php else: ?>
+                        <div class="od-feed-items">
+                            <?php foreach ($upcomingEvents as $event): ?>
+                                <?php $eventTime = strtotime($event["event_date"]); ?>
+                                <article class="od-feed-item od-feed-event">
+                                    <div class="od-feed-calendar" aria-hidden="true">
+                                        <span><?= e(date("M", $eventTime)) ?></span>
+                                        <strong><?= e(date("d", $eventTime)) ?></strong>
+                                    </div>
+                                    <div class="od-feed-item-body">
+                                        <span class="od-feed-organizer"><?= e($event["organizer"]) ?></span>
+                                        <h3><?= e($event["title"]) ?></h3>
+                                        <div class="od-feed-meta">
+                                            <span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><?= e(date("M d, Y · g:i A", $eventTime)) ?></span>
+                                            <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><?= e($event["location"]) ?></span>
+                                        </div>
+                                        <a class="od-feed-action" href="event_details.php?id=<?= (int)$event["id"] ?>">View / Register <span aria-hidden="true">→</span></a>
+                                    </div>
+                                </article>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                </section>
 
-    <?php if (empty($upcomingEvents)): ?>
-
-        <p>No upcoming events at the moment.</p>
-
-    <?php else: ?>
-
-        <div class="announcements-list">
-
-            <?php foreach ($upcomingEvents as $event): ?>
-
-                <article class="announcement-card">
-
-                    <h3><?= e($event["title"]) ?></h3>
-
-                    <p><?= e($event["organizer"]) ?></p>
-
-                    <p>
-                        <?= e(date(
-                            "M d, Y - g:i A",
-                            strtotime($event["event_date"])
-                        )) ?>
-                    </p>
-
-                    <p><?= e($event["location"]) ?></p>
-
-                    <a class="read-more"
-                       href="event_details.php?id=<?= (int)$event["id"] ?>">
-                        View / Register
-                    </a>
-
-                </article>
-
-            <?php endforeach; ?>
-
-        </div>
-
-    <?php endif; ?>
-
-    <a class="event-register-btn" href="events.php">
-        View All Events
-    </a>
-
-</section>
-
-<section class="dashboard-content">
-    <h2>Recent Announcements</h2>
-
-    <?php if (empty($recentAnnouncements)): ?>
-
-        <p>No announcements at the moment.</p>
-
-    <?php else: ?>
-
-        <div class="announcements-list">
-
-            <?php foreach ($recentAnnouncements as $announcement): ?>
-
-                <article class="announcement-card">
-
-                    <h3><?= e($announcement["title"]) ?></h3>
-
-                    <p><?= e($announcement["author"]) ?></p>
-
-                    <p class="announcement-date">
-                        <?= e(date(
-                            "M d, Y",
-                            strtotime($announcement["created_at"])
-                        )) ?>
-                    </p>
-
-                    <p class="announcement-preview">
-                        <?= e(mb_strimwidth(
-                            $announcement["content"],
-                            0,
-                            180,
-                            "..."
-                        )) ?>
-                    </p>
-
-                    <a class="read-more"
-                       href="announcement_details.php?id=<?= (int)$announcement["id"] ?>">
-                        Read All
-                    </a>
-
-                </article>
-
-            <?php endforeach; ?>
-
-        </div>
-
-    <?php endif; ?>
-
-    <a class="event-register-btn" href="announcements.php">
-        View All Announcements
-    </a>
-
-</section>
+                <section class="od-feed-panel" aria-labelledby="od-announcements-heading">
+                    <header class="od-feed-heading">
+                        <div class="od-feed-heading-icon od-feed-heading-icon--news" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l11 4V5L7 9H3zm4 6 2 6h3l-2-5m11-6v4"/></svg>
+                        </div>
+                        <div class="od-feed-heading-copy">
+                            <h2 id="od-announcements-heading">Recent Announcements</h2>
+                            <p>Stay informed on campus news.</p>
+                        </div>
+                        <a class="od-feed-view-all" href="announcements.php" aria-label="View all announcements">View all <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+                    </header>
+                    <?php if (empty($recentAnnouncements)): ?>
+                        <div class="od-feed-empty">
+                            <div class="od-feed-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l11 4V5L7 9H3zm4 6 2 6h3l-2-5m11-6v4"/></svg></div>
+                            <h3>No announcements yet</h3>
+                            <p>University and organization updates will be displayed here.</p>
+                            <a class="od-feed-empty-link" href="announcements.php">Browse announcements <span aria-hidden="true">→</span></a>
+                        </div>
+                    <?php else: ?>
+                        <div class="od-feed-items">
+                            <?php foreach ($recentAnnouncements as $announcement): ?>
+                                <article class="od-feed-item od-feed-news">
+                                    <div class="od-feed-news-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l11 4V5L7 9H3zm4 6 2 6h3l-2-5m11-6v4"/></svg></div>
+                                    <div class="od-feed-item-body">
+                                        <span class="od-feed-organizer"><?= e($announcement["author"]) ?></span>
+                                        <h3><?= e($announcement["title"]) ?></h3>
+                                        <div class="od-feed-meta"><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><?= e(date("M d, Y", strtotime($announcement["created_at"]))) ?></span></div>
+                                        <p class="od-feed-preview"><?= e(mb_strimwidth($announcement["content"], 0, 180, "...")) ?></p>
+                                        <a class="od-feed-action" href="announcement_details.php?id=<?= (int)$announcement["id"] ?>">Read announcement <span aria-hidden="true">→</span></a>
+                                    </div>
+                                </article>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                </section>
+            </div>
 
         </main>
 

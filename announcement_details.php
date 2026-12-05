@@ -4,6 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . "/config/database.php";
+require_once __DIR__ . "/includes/announcement_categories.php";
 
 $activePage = "announcements";
 
@@ -18,9 +19,11 @@ if (!$id || $id < 1) {
     exit("Announcement not found.");
 }
 
+$categorySql = odAnnouncementEffectiveCategorySql();
 $stmt = $pdo->prepare(
-    "SELECT * FROM announcements
-     WHERE id = :id LIMIT 1"
+    "SELECT a.*, $categorySql AS effective_category
+     FROM announcements a LEFT JOIN organizations g ON g.id = a.organization_id
+     WHERE a.id = :id LIMIT 1"
 );
 
 $stmt->execute(["id" => $id]);
@@ -75,7 +78,7 @@ function e($value) {
                     <div class="od-ann-kicker">
                         <span class="od-ann-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l11 4V5L7 9H3zm4 6 2 6h3l-2-5m11-6v4"/></svg></span>
                         <span>Campus announcements</span>
-                        <span class="od-ann-category"><?= e($announcement["category"]) ?></span>
+                        <span class="od-ann-category"><?= e($announcement["effective_category"] === "Organization" ? $announcement["author"] : $announcement["effective_category"]) ?></span>
                     </div>
                     <h1 id="od-ann-title"><?= e($announcement["title"]) ?></h1>
                 </header>

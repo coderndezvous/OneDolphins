@@ -70,11 +70,11 @@ function orgMerchHandle(PDO $pdo,int $org,int $actor): string {
 }
 function orgMerchFields(array $p=[]): void { ?>
     <div class="od-merch-fields">
-        <label class="od-merch-wide">Product name<input name="name" maxlength="150" required placeholder="e.g. Computer Society shirt" value="<?= orgEscape($p['name']??'') ?>"></label>
+        <label class="od-merch-wide">Product Name<input name="name" maxlength="150" required placeholder="e.g. Computer Society shirt" value="<?= orgEscape($p['name']??'') ?>"></label>
         <label>Price (₱)<input type="number" name="price" min="0.01" max="99999999.99" step="0.01" required value="<?= orgEscape($p['price']??'') ?>" placeholder="0.00"></label>
-        <label>Available stock<input type="number" name="quantity" min="0" max="9999" step="1" required value="<?= orgEscape($p['quantity']??1) ?>"></label>
-        <label class="od-merch-wide">Item condition<select name="item_condition"><?php foreach(['New','Like New','Good','Fair'] as $c): ?><option <?= ($p['item_condition']??'New')===$c?'selected':'' ?>><?= orgEscape($c) ?></option><?php endforeach; ?></select></label>
+        <label>Available Stock<input type="number" name="quantity" min="0" max="9999" step="1" required value="<?= orgEscape($p['quantity']??1) ?>"></label>
+        <label class="od-merch-wide">Item Condition<select name="item_condition"><?php foreach(['New','Like New','Good','Fair'] as $c): ?><option <?= ($p['item_condition']??'New')===$c?'selected':'' ?>><?= orgEscape($c) ?></option><?php endforeach; ?></select></label>
         <label class="od-merch-wide">Description<textarea name="description" maxlength="5000" rows="4" required placeholder="Describe the item, sizes, and collection details."><?= orgEscape($p['description']??'') ?></textarea></label>
-        <label class="od-merch-wide od-merch-upload">Product photo<input type="file" name="image" accept="image/png,image/jpeg"><small>PNG or JPG · up to 2 MB and 2048 × 2048 pixels. <?= $p?'Leave empty to keep the existing photo.':'Optional, but recommended.' ?></small></label>
+        <label class="od-merch-wide od-merch-upload">Product Photo<input type="file" name="image" accept="image/png,image/jpeg"><small>PNG or JPG · up to 2 MB and 2048 × 2048 pixels. <?= $p?'Leave empty to keep the existing photo.':'Optional, but recommended.' ?></small></label>
     </div>
 <?php }

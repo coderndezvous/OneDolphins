@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 03, 2026 at 06:19 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Generation Time: Dec 05, 2026 at 04:19 AM
+-- Server version: 10.11.19-MariaDB
+-- PHP Version: 8.4.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -105,6 +105,13 @@ CREATE TABLE `announcements` (
   `organization_id` int(10) UNSIGNED DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `announcements`
+--
+
+INSERT INTO `announcements` (`id`, `title`, `author`, `category`, `content`, `created_at`, `organization_id`) VALUES
+(8, 'Test Announcement', 'AWS Student Builder Group - PCU Cavite', 'Organization', 'This is a test announcement.', '2026-12-04 22:53:41', 8);
+
 -- --------------------------------------------------------
 
 --
@@ -146,7 +153,9 @@ INSERT INTO `audit_logs` (`id`, `admin_id`, `action`, `entity_type`, `entity_id`
 (49, 11, 'announcement.update', 'announcement', 7, '{\"title\":\"ADBS Final Project - Updated\",\"category\":\"PCU\"}', '2026-11-30 14:35:45', NULL),
 (50, 11, 'announcement.delete', 'announcement', 7, '{\"title\":\"ADBS Final Project - Updated\"}', '2026-11-30 14:36:20', NULL),
 (51, 11, 'marketplace.create', 'marketplace_product', 9, '{\"name\":\"Sample Product\",\"category\":\"University Store\",\"quantity\":10,\"price\":\"250\"}', '2026-11-30 14:42:43', NULL),
-(52, 11, 'profile_picture_approved', 'user', 14, '{\"request_token\":\"f8b26118496b42b12501f518de83b5f1\",\"reason\":null}', '2026-12-03 16:21:08', NULL);
+(52, 11, 'profile_picture_approved', 'user', 14, '{\"request_token\":\"f8b26118496b42b12501f518de83b5f1\",\"reason\":null}', '2026-12-03 16:21:08', NULL),
+(53, 15, 'org.announcement_save', 'announcement', 8, '[]', '2026-12-04 22:53:41', 8),
+(54, 15, 'org.merchandise_create', 'marketplace_product', 10, '{\"name\":\"AWS Owala Bottle\",\"price\":\"3000\",\"quantity\":5}', '2026-12-04 23:05:19', 8);
 
 -- --------------------------------------------------------
 
@@ -271,7 +280,8 @@ CREATE TABLE `marketplace_products` (
 INSERT INTO `marketplace_products` (`id`, `seller_id`, `organization_id`, `name`, `description`, `category`, `price`, `quantity`, `image`, `item_condition`, `status`, `reviewed_by`, `reviewed_at`, `decline_reason`, `created_at`, `updated_at`, `archived_at`) VALUES
 (7, 14, NULL, 'Calculator', 'Casio Calculator', 'Preloved Items', 450.00, 1, '0c10190d35fe35d9a1e70e056601ddf6.jpg', 'Like New', 'declined', 11, '2026-11-27 22:48:58', 'Wrong brand.', '2026-11-27 14:48:12', '2026-11-27 14:48:58', NULL),
 (8, 14, NULL, 'Shaboo', 'Good item \'to, bro.', 'Preloved Items', 1000.00, 1, 'a72c2d1a41c08d374b2ce1695b539669.jpg', 'New', 'declined', 11, '2026-11-27 22:51:11', 'Bawal magbenta niyan dito. Lika dito sa OSA, boi. Malamig dito : )', '2026-11-27 14:50:16', '2026-11-27 14:51:11', NULL),
-(9, 11, NULL, 'Sample Product', 'This is a sample product.', 'University Store', 250.00, 8, NULL, 'New', 'approved', 11, '2026-11-30 22:42:43', NULL, '2026-11-30 14:42:43', '2026-11-30 14:43:41', NULL);
+(9, 11, NULL, 'Sample Product', 'This is a sample product.', 'University Store', 250.00, 8, NULL, 'New', 'approved', 11, '2026-11-30 22:42:43', NULL, '2026-11-30 14:42:43', '2026-11-30 14:43:41', NULL),
+(10, 15, 8, 'AWS Owala Bottle', 'This is a test organization merchandise.', 'Organization Merchandise', 3000.00, 5, '39675f25ca0a04324bf002057d3a2c18.png', 'New', 'approved', 15, '2026-12-05 07:05:19', NULL, '2026-12-04 23:05:19', '2026-12-04 23:05:19', NULL);
 
 -- --------------------------------------------------------
 
@@ -297,7 +307,7 @@ CREATE TABLE `marketplace_reservations` (
   `completed_at` datetime DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `marketplace_reservations`
@@ -343,7 +353,9 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `relat
 (70, 14, 'New Announcement', 'New announcement from PCU: ADBS Final Project Demonstration', 'new_announcement', '/OneDolphins/announcement_details.php?id=7', 1, '2026-11-30 14:34:21'),
 (71, 16, 'New Announcement', 'New announcement from PCU: ADBS Final Project Demonstration', 'new_announcement', '/OneDolphins/announcement_details.php?id=7', 0, '2026-11-30 14:34:21'),
 (73, 14, 'Reservation Submitted', 'Your reservation for Sample Product (quantity: 2) is pending confirmation.', 'reservation_submitted', '/OneDolphins/my_reservations.php', 1, '2026-11-30 14:43:41'),
-(74, 14, 'Profile Picture Approved', 'Your new profile picture has been approved and is now visible.', 'profile_picture_approved', '/OneDolphins/profile.php', 1, '2026-12-03 16:21:08');
+(74, 14, 'Profile Picture Approved', 'Your new profile picture has been approved and is now visible.', 'profile_picture_approved', '/OneDolphins/profile.php', 1, '2026-12-03 16:21:08'),
+(75, 14, 'New Announcement', 'New announcement from AWS Student Builder Group - PCU Cavite: Test Announcement', 'new_announcement', '/OneDolphins/announcement_details.php?id=8', 1, '2026-12-04 22:53:41'),
+(76, 16, 'New Announcement', 'New announcement from AWS Student Builder Group - PCU Cavite: Test Announcement', 'new_announcement', '/OneDolphins/announcement_details.php?id=8', 0, '2026-12-04 22:53:41');
 
 -- --------------------------------------------------------
 
@@ -413,7 +425,7 @@ CREATE TABLE `organization_notifications` (
 
 INSERT INTO `organization_notifications` (`id`, `organization_id`, `student_id`, `message`, `is_read`, `created_at`) VALUES
 (2, 8, 14, 'Aeron Alingasa joined your organization.', 1, '2026-11-27 14:21:08'),
-(3, 8, 16, 'Edcel Macarayon joined your organization.', 0, '2026-11-27 15:09:28');
+(3, 8, 16, 'Edcel Macarayon joined your organization.', 1, '2026-11-27 15:09:28');
 
 -- --------------------------------------------------------
 
@@ -505,6 +517,25 @@ INSERT INTO `student_email_verifications` (`email`, `challenge_hash`, `code_hash
 ('aefalingasa@pcu.edu.ph', 'd64e8cf54c3859dc39edd79883844674a25f038844ca7b74fa67f74876bd3445', NULL, 0, '2026-11-27 13:58:48', '2026-11-27 13:42:56', '2026-11-27 13:43:48', '2026-11-27 13:43:49', '2026-11-27 13:42:56', '2026-11-27 13:43:49'),
 ('awscloudclub.pcucavite@gmail.com', '598bd6da78398dc5e83d82ef19e030f292a470c4f37fa71b890be530778f1ab7', NULL, 0, '2026-11-27 14:33:57', '2026-11-27 14:18:37', '2026-11-27 14:18:57', '2026-11-27 14:18:59', '2026-11-27 14:18:37', '2026-11-27 14:18:59'),
 ('evmacarayon@pcu.edu.ph', 'cd3e0415d4150f2e3a61b30c20882f5058bc2c1001c5dfd6d2000b7d392027a7', NULL, 0, '2026-11-27 15:22:24', '2026-11-27 15:07:03', '2026-11-27 15:07:24', '2026-11-27 15:07:25', '2026-11-27 15:07:03', '2026-11-27 15:07:25');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `student_google_identities`
+--
+
+CREATE TABLE `student_google_identities` (
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `google_sub` varchar(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `linked_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `student_google_identities`
+--
+
+INSERT INTO `student_google_identities` (`user_id`, `google_sub`, `linked_at`) VALUES
+(14, '106740611122003033549', '2026-12-05 03:10:51');
 
 -- --------------------------------------------------------
 
@@ -690,6 +721,13 @@ ALTER TABLE `student_email_verifications`
   ADD KEY `idx_verification_expiry` (`expires_at`);
 
 --
+-- Indexes for table `student_google_identities`
+--
+ALTER TABLE `student_google_identities`
+  ADD PRIMARY KEY (`user_id`),
+  ADD UNIQUE KEY `uq_student_google_sub` (`google_sub`);
+
+--
 -- Indexes for table `users`
 --
 ALTER TABLE `users`
@@ -711,13 +749,13 @@ ALTER TABLE `admin_registration_requests`
 -- AUTO_INCREMENT for table `announcements`
 --
 ALTER TABLE `announcements`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `audit_logs`
 --
 ALTER TABLE `audit_logs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
 
 --
 -- AUTO_INCREMENT for table `events`
@@ -735,19 +773,19 @@ ALTER TABLE `event_registrations`
 -- AUTO_INCREMENT for table `marketplace_products`
 --
 ALTER TABLE `marketplace_products`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `marketplace_reservations`
 --
 ALTER TABLE `marketplace_reservations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=75;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
 
 --
 -- AUTO_INCREMENT for table `organizations`
@@ -879,6 +917,12 @@ ALTER TABLE `organization_programs`
 ALTER TABLE `profile_picture_requests`
   ADD CONSTRAINT `fk_profile_request_reviewer` FOREIGN KEY (`reviewed_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   ADD CONSTRAINT `fk_profile_request_student` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `student_google_identities`
+--
+ALTER TABLE `student_google_identities`
+  ADD CONSTRAINT `fk_student_google_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

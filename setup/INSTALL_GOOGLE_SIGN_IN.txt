@@ -1,0 +1,64 @@
+OneDolphins – Student Google Sign-In
+====================================
+
+This update keeps the regular student login and registration available. It adds
+Google sign-in for verified PCU Google Workspace accounts (@pcu.edu.ph).
+It does not change admin or organization login. Academic details are required
+only once, because Google does not supply student number, program or year level.
+Existing students link a Google identity by confirming their OneDolphins password
+once. Newly created Google-only accounts sign in with Google (they have no
+user-known local password); the existing Change Password feature is not a
+password setup or recovery flow. Existing linked students retain their password.
+
+INSTALLATION (Windows XAMPP)
+1. Back up the existing OneDolphins folder and database.
+2. Extract this ZIP into C:\xampp\htdocs\OneDolphins and replace matching files.
+3. Open Command Prompt, run:
+      cd /d C:\xampp\htdocs\OneDolphins
+      composer require "google/apiclient:^2.0"
+   Run using your existing PHP 8.2 environment. Do not disable TLS verification.
+   Composer will update your existing composer.json and lock file.
+4. In phpMyAdmin select the onedolphins database, then import:
+      setup/student_google_identities.sql
+   This creates a small new table only; it does not erase accounts or other data.
+5. Open https://console.cloud.google.com/ and create/select a Google Cloud project.
+   In Google Auth Platform, configure Branding and Audience (the appropriate
+   university-approved internal audience if available, otherwise external).
+   Request only openid, email and profile. If using an external testing project,
+   configure any required test users; the university may also restrict OAuth apps.
+   Create an OAuth client of type Web application. Under Authorized redirect URIs,
+   enter exactly:
+      http://localhost/OneDolphins/google_callback.php
+   Use the same localhost host name in the browser, not 127.0.0.1.
+6. Copy setup/onedolphins-google.example.php to:
+      C:\xampp\onedolphins-google.php
+   This file is outside Apache's document root. Open it in a text editor and
+   replace YOUR_GOOGLE_CLIENT_ID and YOUR_GOOGLE_CLIENT_SECRET with the actual
+   values from the Google Cloud OAuth client. Keep the redirect URI unchanged.
+   Do not share the secret, upload it to chat, or commit the file to Git.
+7. Start Apache and MySQL, then open:
+      http://localhost/OneDolphins/login.php
+   Click Continue with Google. Use an approved PCU Google Workspace account.
+
+TESTING
+- New student with a PCU Google account: complete academic details once and
+  sign in. Sign out and sign in again: should go to dashboard immediately.
+- Existing student: choose same PCU email, verify existing password once,
+  sign out, then sign in with Google without the local password.
+- Personal Gmail or other domain: rejected.
+- Admin or organization officer login: original flow remains unchanged.
+- Cancel at Google or expire the sign-in: regular login remains available.
+- Duplicate student number: no duplicate account/identity is saved.
+
+If PCU email is not hosted on Google Workspace, this restricted Google
+login cannot authenticate it; keep the original verified-email registration.
+For deployed production use an HTTPS redirect URI and secure session settings,
+and configure that exact URI in Google Cloud. Localhost is only for development.
+
+Google documentation:
+https://developers.google.com/identity/openid-connect/openid-connect
+https://developers.google.com/identity/protocols/oauth2/web-server
+
+The update requires a real Google OAuth client and an internet connection.
+Live OAuth, PHP lint and MariaDB integration were not available in the
+development environment; test the above steps locally before deployment.

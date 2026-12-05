@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/includes/auth.php";
 require_once __DIR__ . "/config/database.php";
+require_once __DIR__ . "/includes/announcement_visibility.php";
 
 $activePage = "notifications";
 $userId = (int)$_SESSION["user_id"];
@@ -80,10 +81,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit;
 }
 
+$visibleSql = odVisibleStudentNotificationSql();
 $filterSql = $view === 'unread' ? ' AND is_read = 0' : ($view === 'read' ? ' AND is_read = 1' : '');
 $stmt = $pdo->prepare(
     "SELECT id, title, message, type, related_url, is_read, created_at
-     FROM notifications WHERE user_id = :user_id" . $filterSql .
+     FROM notifications WHERE user_id = :user_id" . $visibleSql . $filterSql .
     " ORDER BY created_at DESC, id DESC LIMIT 100"
 );
 $stmt->execute(["user_id" => $userId]);
@@ -91,7 +93,7 @@ $notifications = $stmt->fetchAll();
 $countStmt = $pdo->prepare(
     "SELECT COUNT(*) AS total_count,
             COALESCE(SUM(CASE WHEN is_read = 0 THEN 1 ELSE 0 END), 0) AS unread_count
-     FROM notifications WHERE user_id = :user_id"
+     FROM notifications WHERE user_id = :user_id" . $visibleSql
 );
 $countStmt->execute(["user_id" => $userId]);
 $counts = $countStmt->fetch(PDO::FETCH_ASSOC);

@@ -1,0 +1,17 @@
+.od-google-button { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; padding:13px 16px; background:#fff; border:1px solid #c8d3e2; border-radius:8px; color:#24344b; font-size:14px; font-weight:600; line-height:1.4; text-decoration:none; margin:18px 0 0; box-sizing:border-box; }
+.od-google-button:hover { background:#f2f6fc; border-color:#9db3d1; color:#24344b; }
+.od-google-button svg { flex:none; }
+.od-google-divider { display:flex; align-items:center; gap:10px; margin:17px 0; font-size:12px; text-align:center; color:inherit; }
+.od-google-divider:before,.od-google-divider:after { content:""; height:1px; background:currentColor; opacity:.3; flex:1; }
+.od-google-flow { max-width:620px; width:calc(100% - 32px); margin:36px auto; padding:28px; border-radius:16px; box-sizing:border-box; background:#fff; color:#132c49; box-shadow:0 12px 50px rgba(13,35,67,.15); }
+.od-google-flow h1 { font-size:26px; margin:0 0 10px; }
+.od-google-flow p { line-height:1.6; }
+.od-google-flow .form-group { margin-bottom:14px; }
+.od-google-flow .form-group input,.od-google-flow .form-group select { width:100%; box-sizing:border-box; }
+.od-google-flow .od-google-account { padding:12px; border-radius:8px; background:#edf4fb; color:#24578e; overflow-wrap:anywhere; margin:16px 0; }
+.od-google-flow .od-google-error { padding:12px; border-radius:8px; background:#fcecec; color:#9d3030; margin:12px 0; }
+.od-google-flow .od-google-cancel { display:inline-block; margin-top:15px; color:#24578e; font-weight:600; }
+.od-google-flow label { color:#253e5b; }
+.od-google-flow .terms-checkbox { display:flex; align-items:flex-start; gap:8px; margin:12px 0; }
+.od-google-flow .terms-checkbox input { flex:none; }
+.od-google-button:focus-visible,.od-google-flow a:focus-visible { outline:3px solid #e0b760; outline-offset:3px; }

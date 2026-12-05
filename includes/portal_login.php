@@ -13,7 +13,8 @@ $adminRoles = ['super_admin', 'event_admin', 'announcement_admin'];
 $otherSession = false;
 $otherHome = '';
 $otherRole = '';
-$error = '';
+$error = !$isAdminLogin ? (string)($_SESSION['od_google_flash'] ?? '') : '';
+if (!$isAdminLogin) unset($_SESSION['od_google_flash']);
 $username = '';
 $chooserUser = null;
 $choices = [];
@@ -124,6 +125,7 @@ function e($value) { return htmlspecialchars((string)$value, ENT_QUOTES|ENT_SUBS
     <link rel="stylesheet" href="/OneDolphins/assets/css/style.css?v=4">
     <link rel="stylesheet" href="/OneDolphins/assets/css/password-toggle.css?v=1">
     <script src="/OneDolphins/assets/js/password-toggle.js?v=1" defer></script>
+    <?php if (!$isAdminLogin): ?><link rel="stylesheet" href="/OneDolphins/assets/css/google-student-auth.css?v=1"><?php endif; ?>
 </head>
 <body class="login-page">
 <main class="login-container">
@@ -159,6 +161,10 @@ function e($value) { return htmlspecialchars((string)$value, ENT_QUOTES|ENT_SUBS
             <?php endif; ?>
             <?php if ($error !== ''): ?>
                 <div class="alert-error" role="alert"><?= e($error) ?></div>
+            <?php endif; ?>
+            <?php if (!$isAdminLogin): ?>
+                <?php require __DIR__ . '/google_student_button.php'; ?>
+                <div class="od-google-divider"><span>or sign in with your password</span></div>
             <?php endif; ?>
             <form action="<?= e($loginUrl) ?>" method="POST">
                 <input type="hidden" name="csrf_token" value="<?= e($_SESSION['portal_login_csrf']) ?>">

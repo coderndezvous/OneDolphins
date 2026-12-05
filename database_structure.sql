@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 03, 2026 at 06:20 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Generation Time: Dec 05, 2026 at 04:20 AM
+-- Server version: 10.11.19-MariaDB
+-- PHP Version: 8.4.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -220,7 +220,7 @@ CREATE TABLE `marketplace_reservations` (
   `completed_at` datetime DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -345,6 +345,18 @@ CREATE TABLE `student_email_verifications` (
   `consumed_at` datetime DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `student_google_identities`
+--
+
+CREATE TABLE `student_google_identities` (
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `google_sub` varchar(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `linked_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -519,6 +531,13 @@ ALTER TABLE `profile_picture_requests`
 ALTER TABLE `student_email_verifications`
   ADD PRIMARY KEY (`email`),
   ADD KEY `idx_verification_expiry` (`expires_at`);
+
+--
+-- Indexes for table `student_google_identities`
+--
+ALTER TABLE `student_google_identities`
+  ADD PRIMARY KEY (`user_id`),
+  ADD UNIQUE KEY `uq_student_google_sub` (`google_sub`);
 
 --
 -- Indexes for table `users`
@@ -710,6 +729,12 @@ ALTER TABLE `organization_programs`
 ALTER TABLE `profile_picture_requests`
   ADD CONSTRAINT `fk_profile_request_reviewer` FOREIGN KEY (`reviewed_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
   ADD CONSTRAINT `fk_profile_request_student` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `student_google_identities`
+--
+ALTER TABLE `student_google_identities`
+  ADD CONSTRAINT `fk_student_google_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

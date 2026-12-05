@@ -1,6 +1,7 @@
 {
     "require": {
         "phpmailer/phpmailer": "*",
-        "endroid/qr-code": "^5.1"
+        "endroid/qr-code": "^5.1",
+        "google/apiclient": "^2.0"
     }
 }
